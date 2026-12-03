@@ -377,3 +377,8 @@ code, pre, .code pre, .code pre code, .prose code, .qa code, .t-mono, .t-label, 
 .qa-list > p:first-child { color: var(--text-2); font-size: 16px; }
 button.chip { font: 500 15px Inter, system-ui, sans-serif; cursor: pointer; }
 .qa[hidden], .qa-list > h2[hidden] { display: none; }
+
+/* Project promo images on cards */
+.shot.promo { padding: 0; height: auto; aspect-ratio: 3 / 2; }
+.shot.promo img { width: 100%; height: 100%; object-fit: cover; }
+.prow .shot.promo { aspect-ratio: 3 / 2; height: auto; min-height: 0; align-self: center; border-right: 0; }

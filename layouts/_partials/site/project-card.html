@@ -1,11 +1,7 @@
-{{- /* A project as a card (home) — screenshots or the app icon on top. */ -}}
+{{- /* A project as a card (home): its promo image (or app icon) on top. Screenshots live in the case study. */ -}}
 <article class="card pcard">
-  {{- with .Params.screenshots }}
-  <div class="shot" aria-hidden="true">
-    {{- range first 2 . }}
-    <div class="phone"><img src="{{ .src | relURL }}" alt="" loading="lazy" width="920" height="2000"></div>
-    {{- end }}
-  </div>
+  {{- with .Params.promo }}
+  <div class="shot promo" aria-hidden="true"><img src="{{ . | relURL }}" alt="" loading="lazy" width="2000" height="1333"></div>
   {{- else }}
   <div class="shot iconic" aria-hidden="true">
     <div class="appicon xl"><img src="{{ .Params.icon | relURL }}" alt="" loading="lazy"></div>
