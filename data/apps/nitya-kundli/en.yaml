@@ -27,12 +27,15 @@ hero:
   note: "Free, with no ads. For iPhone and Android. In Hindi, English, Gujarati, Kannada, Telugu and Marathi."
 
 shots:
-  - { src: "apps/nitya-kundli/shots/01.jpg", caption: "Your complete Vedic birth chart" }
-  - { src: "apps/nitya-kundli/shots/02.jpg", caption: "16 divisional charts, with every planet's sign, house and dignity" }
-  - { src: "apps/nitya-kundli/shots/03.jpg", caption: "Bhav Chalit: which house each planet really gives results for" }
-  - { src: "apps/nitya-kundli/shots/04.jpg", caption: "Gochar: the planets on any day" }
-  - { src: "apps/nitya-kundli/shots/05.jpg", caption: "Indu Lagna, worked out step by step" }
-  - { src: "apps/nitya-kundli/shots/06.jpg", caption: "Vimshottari dasha, with the dasha running now" }
+  - { src: "projects/nitya-kundli/chart.webp", caption: "Your birth chart: lagna, Moon sign and nakshatra", showCaption: true }
+  - { src: "projects/nitya-kundli/bhav-chalit.webp", caption: "Bhav Chalit: which house each planet really gives results for", showCaption: true }
+  - { src: "projects/nitya-kundli/gochar.webp", caption: "Gochar: the planets on any day, from your Moon sign", showCaption: true }
+  - { src: "projects/nitya-kundli/dasha.webp", caption: "Vimshottari dasha, with the dasha running now", showCaption: true }
+  - { src: "projects/nitya-kundli/milan.webp", caption: "Guna Milan: all 36 gunas for two charts", showCaption: true }
+  - { src: "projects/nitya-kundli/today.webp", caption: "Today's panchang and choghadiya for your city", showCaption: true }
+  - { src: "projects/nitya-kundli/explore.webp", caption: "Indu Lagna, good days for you, and more", showCaption: true }
+  - { src: "projects/nitya-kundli/making.webp", caption: "Calculated on your phone, with no internet", showCaption: true }
+  - { src: "projects/nitya-kundli/launch.webp", caption: "Nitya Kundli", showCaption: true }
 
 pillars:
   title: "A calculation tool, not a horoscope."

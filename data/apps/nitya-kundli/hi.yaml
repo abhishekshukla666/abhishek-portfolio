@@ -27,12 +27,15 @@ hero:
   note: "निःशुल्क, बिना विज्ञापन। iPhone और Android के लिए। हिन्दी, अंग्रेज़ी, गुजराती, कन्नड़, तेलुगु और मराठी में।"
 
 shots:
-  - { src: "apps/nitya-kundli/shots/01.jpg", caption: "आपकी पूरी वैदिक जन्म कुंडली" }
-  - { src: "apps/nitya-kundli/shots/02.jpg", caption: "16 वर्ग कुंडलियाँ, हर ग्रह की राशि, भाव और स्थिति के साथ" }
-  - { src: "apps/nitya-kundli/shots/03.jpg", caption: "भाव चलित: हर ग्रह वास्तव में किस भाव का फल देता है" }
-  - { src: "apps/nitya-kundli/shots/04.jpg", caption: "गोचर: किसी भी दिन के ग्रह" }
-  - { src: "apps/nitya-kundli/shots/05.jpg", caption: "इंदु लग्न, चरण-दर-चरण गणना" }
-  - { src: "apps/nitya-kundli/shots/06.jpg", caption: "विंशोत्तरी दशा, अभी चल रही दशा के साथ" }
+  - { src: "projects/nitya-kundli/chart.webp", caption: "आपकी जन्म कुंडली: लग्न, चंद्र राशि और नक्षत्र", showCaption: true }
+  - { src: "projects/nitya-kundli/bhav-chalit.webp", caption: "भाव चलित: हर ग्रह वास्तव में किस भाव का फल देता है", showCaption: true }
+  - { src: "projects/nitya-kundli/gochar.webp", caption: "गोचर: किसी भी दिन के ग्रह, आपकी चंद्र राशि से", showCaption: true }
+  - { src: "projects/nitya-kundli/dasha.webp", caption: "विंशोत्तरी दशा, अभी चल रही दशा के साथ", showCaption: true }
+  - { src: "projects/nitya-kundli/milan.webp", caption: "गुण मिलान: दो कुंडलियों के पूरे 36 गुण", showCaption: true }
+  - { src: "projects/nitya-kundli/today.webp", caption: "आज का पंचांग और चौघड़िया, आपके शहर के लिए", showCaption: true }
+  - { src: "projects/nitya-kundli/explore.webp", caption: "इंदु लग्न, आपके लिए शुभ दिन, और भी बहुत कुछ", showCaption: true }
+  - { src: "projects/nitya-kundli/making.webp", caption: "बिना इंटरनेट — गणना आपके फ़ोन पर ही", showCaption: true }
+  - { src: "projects/nitya-kundli/launch.webp", caption: "नित्य कुंडली", showCaption: true }
 
 pillars:
   title: "गणना का उपकरण, राशिफल नहीं।"
