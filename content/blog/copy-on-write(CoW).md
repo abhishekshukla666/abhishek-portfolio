@@ -4,7 +4,7 @@ title: "How Copy-on-Write(CoW) in Swift works and optimizes memory"
 date: "2026-03-03T13:47:17+05:30"
 draft: false
 tags: ["Swift", "CoW", "Memory-Managment"]
-categories: ["Swift Fundamentals"]
+categories: ["Swift Language"]
 keyPoints:
   - "Copy-on-Write copies a value only when it is mutated, not when it is assigned."
   - "`Array`, `Dictionary`, `Set` and `String` use CoW; a plain struct does not — CoW is an optimisation a type opts into."

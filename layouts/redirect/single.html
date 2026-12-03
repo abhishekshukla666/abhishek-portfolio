@@ -1,0 +1,22 @@
+{{- /* A moved page. Sends the reader to `target`, keeping any #question in the link,
+       and following `remap` for questions that moved somewhere specific. */ -}}
+{{- $target := .Params.target | relURL -}}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved · {{ site.Title }}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ .Params.target | absURL }}">
+<script>
+(function () {
+  var remap = {{ .Params.remap | default dict | jsonify | safeJS }};
+  var id = decodeURIComponent(location.hash.slice(1));
+  var next = remap[id] || ({{ $target }} + location.hash);
+  location.replace(next);
+})();
+</script>
+<meta http-equiv="refresh" content="1; url={{ $target }}">
+</head>
+<body><p>This page has moved to <a href="{{ $target }}">{{ .Params.target | absURL }}</a>.</p></body>
+</html>

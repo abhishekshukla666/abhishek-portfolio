@@ -4,7 +4,7 @@ title: "The Factory Method Pattern in Swift: Decoupling Object Creation"
 draft: false
 date: "2026-06-23T08:28:30+05:30"
 tags: ["Swift", "Architecture", "Creational Design Patterns"]
-categories: ["Design Patterns"]
+categories: ["Architecture & Patterns"]
 keyPoints:
   - "A factory moves creation logic out of business code and returns a protocol, so callers never depend on concrete types."
   - "Drive the factory with an `enum` rather than raw strings for type-safe choices."

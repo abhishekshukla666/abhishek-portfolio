@@ -4,7 +4,7 @@ title: "Understanding Opaque Types in Swift and SwiftUI: The Power of `some`"
 date: "2026-06-30T10:38:19+05:30"
 draft: false
 tags: ["Swift", "Fundamentals", "SwiftUI", "Architecture", "Opaque Types"]
-categories: ["Swift Fundamentals"]
+categories: ["Swift Language"]
 keyPoints:
   - "`some Protocol` returns one concrete type that the compiler knows and the caller does not."
   - "A bare protocol return (`any Shape`) is an existential: boxed, dynamically dispatched, and unusable with an `associatedtype`."

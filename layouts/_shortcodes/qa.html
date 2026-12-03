@@ -8,7 +8,7 @@
 {{- $question := .Get "q" | .Page.RenderString | plainify | htmlUnescape -}}
 {{- $id := $question | anchorize -}}
 {{- $answer := .Inner | .Page.RenderString (dict "display" "block") -}}
-<details class="qa" id="{{ $id }}">
+<details class="qa" id="{{ $id }}" data-level="{{ $level }}">
   <summary>
     <span class="qn" aria-hidden="true"></span>
     <span class="qt">{{ .Get "q" | .Page.RenderString }}{{ with $level }}<br><span class="badge lvl-m{{ if eq . "Senior" }} accent{{ end }}">{{ . }}</span>{{ end }}</span>

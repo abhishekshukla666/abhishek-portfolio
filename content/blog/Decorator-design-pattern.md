@@ -4,7 +4,7 @@ title: "The Decorator Design Pattern in Swift: Enhancing Objects Dynamically"
 date: "2026-06-25T12:51:58+05:30"
 draft: false
 tags: ["Swift", "Architecture", "Structural Design Patterns"]
-categories: ["Design Patterns"]
+categories: ["Architecture & Patterns"]
 keyPoints:
   - "A decorator conforms to the same protocol as the object it wraps, adds one behaviour, and delegates the rest."
   - "It replaces subclass explosion: logging, auth and caching combine by nesting wrappers, not by writing a class per combination."

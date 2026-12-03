@@ -4,7 +4,7 @@ title: "The Facade Design Pattern in Swift: Simplifying Complex Systems"
 date: "2026-06-26T14:30:00+05:30"
 draft: false
 tags: ["Swift", "Architecture", "Structural Design Patterns"]
-categories: ["Design Patterns"]
+categories: ["Architecture & Patterns"]
 keyPoints:
   - "A facade puts one simple, high-level API in front of several subsystems and orchestrates them internally."
   - "It keeps view models to UI state and couples them to one type instead of many (the Law of Demeter)."

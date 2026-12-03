@@ -12,11 +12,12 @@
   {{- $notes := 0 }}
   {{- range where hugo.Data.topics "group" $group.id }}
     {{- $pages := partial "site/topic-pages.html" . }}
-    {{- if $pages }}
+    {{- $qcount := 0 }}{{ with site.GetPage (printf "/questions/%s" .slug) }}{{ $qcount = len (findRE `\{\{< qa ` .RawContent) }}{{ end }}
+    {{- if or $pages $qcount }}
       {{- $points := slice }}
       {{- range $pages }}{{ range .Params.keyPoints }}{{ $points = $points | append . }}{{ end }}{{ end }}
       {{- $notes = add $notes (len $points) }}
-      {{- $cards = $cards | append (dict "t" . "pages" $pages "points" $points) }}
+      {{- $cards = $cards | append (dict "t" . "pages" $pages "points" $points "questions" $qcount) }}
     {{- end }}
   {{- end }}
   {{- with $cards }}
@@ -30,7 +31,7 @@
       <article class="card note-card">
         <div class="row between g12">
           <h3 class="t-h3"><a href="{{ (printf "notes/%s/" .t.slug) | relURL }}">{{ .t.name }}</a></h3>
-          <span class="t-mono">{{ if .points }}{{ len .points }} notes{{ else }}{{ len .pages }} {{ cond (eq (len .pages) 1) "article" "articles" }}{{ end }}</span>
+          <span class="t-mono">{{ with .points }}{{ len . }} notes{{ end }}{{ if and .points .questions }} · {{ end }}{{ with .questions }}{{ . }} Q{{ end }}{{ if not (or .points .questions) }}{{ len .pages }} {{ cond (eq (len .pages) 1) "article" "articles" }}{{ end }}</span>
         </div>
         <ul>
           {{- if .points }}{{ range first 3 .points }}<li>{{ . | $.RenderString }}</li>{{ end }}

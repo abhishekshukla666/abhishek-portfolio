@@ -368,3 +368,12 @@ code, pre, .code pre, .code pre code, .prose code, .qa code, .t-mono, .t-label, 
 .search-results .ttl:hover { color: var(--accent); }
 .search-results mark { background: var(--accent-soft); color: inherit; border-radius: 3px; padding: 0 2px; }
 .iconbtn[aria-current] { color: var(--accent); border-color: var(--accent); }
+
+/* Topic page: takeaways, questions and articles */
+.topic-part { padding-top: 40px; scroll-margin-top: 88px; }
+.topic-part + .topic-part { margin-top: 32px; border-top: 1px solid var(--border); }
+.qa-list > h2 { font-size: 20px; line-height: 28px; margin-top: 36px; }
+.qa-list > h2:first-of-type { margin-top: 20px; }
+.qa-list > p:first-child { color: var(--text-2); font-size: 16px; }
+button.chip { font: 500 15px Inter, system-ui, sans-serif; cursor: pointer; }
+.qa[hidden], .qa-list > h2[hidden] { display: none; }

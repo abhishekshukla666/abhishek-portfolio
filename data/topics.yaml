@@ -1,32 +1,28 @@
 # The topics Writing and Notes are organized by, in display order.
-# A page joins a topic through its front matter:  categories: ["Swift Concurrency"]
-# `name` must match that category exactly. Topics with no pages are hidden.
+# An article joins a topic through its front matter:  categories: ["Swift Concurrency"]
+# `name` must match that category exactly. Topics with nothing in them are hidden.
 # group: swift → Swift & iOS (articles in content/blog); dsa → Data Structures & Algorithms (content/dsa)
+# A topic's questions live in content/questions/<slug>.md and show on its Notes page.
+
+- name: Swift Language
+  slug: swift-language
+  group: swift
+  description: How the language works underneath — values, memory, protocols and types.
 
 - name: Swift Concurrency
   slug: swift-concurrency
   group: swift
   description: Tasks, actors, Sendable and the traps between them.
 
-- name: Swift Fundamentals
-  slug: swift-fundamentals
+- name: SwiftUI
+  slug: swiftui
   group: swift
-  description: How the language works underneath — memory, protocols and types.
+  description: How SwiftUI works underneath — state, identity, diffing and rendering.
 
-- name: Design Patterns
-  slug: design-patterns
+- name: Architecture & Patterns
+  slug: architecture-patterns
   group: swift
-  description: Classic patterns, rewritten for modern Swift.
-
-- name: Architecture
-  slug: architecture
-  group: swift
-  description: Structuring apps that a team can keep changing.
-
-- name: Q&A
-  slug: qa
-  group: swift
-  description: Questions and answers, from fundamentals to senior-level depth.
+  description: SOLID, design patterns rewritten for modern Swift, and app structure a team can keep changing.
 
 - name: System Design
   slug: system-design

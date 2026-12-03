@@ -1,6 +1,6 @@
 {{- /* /index.json: what the search page searches.
-       One entry per article and DSA note (full text), plus one entry per Q&A question
-       (read from the rendered page), linking straight to that question. */ -}}
+       One entry per article and DSA note (full text), plus one entry per question from
+       content/questions, linking to that question on its topic's Notes page. */ -}}
 {{- $items := slice }}
 {{- range where site.RegularPages "Section" "in" (slice "blog" "dsa") }}
   {{- $page := . }}
@@ -12,16 +12,19 @@
       "notes" (.Params.keyPoints | default slice)
       "text" (.Plain | htmlUnescape | strings.TrimSpace)
   ) }}
-  {{- $content := string .Content }}
-  {{- if strings.Contains $content `class="qa"` }}
-    {{- range findRESubmatch `(?s)<details class="qa" id="([^"]+)">.*?<span class="qt">(.*?)(?:<br>|</span>).*?<div class="ans">(.*?)</div>\s*</details>` $content }}
+{{- end }}
+{{- range $topic := hugo.Data.topics }}
+  {{- with site.GetPage (printf "/questions/%s" $topic.slug) }}
+    {{- $topicURL := printf "/notes/%s/" $topic.slug | relURL }}
+    {{- range findRESubmatch `(?s)<details class="qa" id="([^"]+)" data-level="([^"]*)">.*?<span class="qt">(.*?)(?:<br>|</span>).*?<div class="ans">(.*?)</div>\s*</details>` (string .Content) }}
       {{- $items = $items | append (dict
-          "title" (index . 2 | plainify | htmlUnescape | strings.TrimSpace)
-          "url" (printf "%s#%s" $page.RelPermalink (index . 1))
+          "title" (index . 3 | plainify | htmlUnescape | strings.TrimSpace)
+          "url" (printf "%s#%s" $topicURL (index . 1))
           "topic" "Question"
-          "in" $page.Title
+          "in" $topic.name
+          "level" (index . 2)
           "notes" slice
-          "text" (index . 3 | plainify | htmlUnescape | strings.TrimSpace)
+          "text" (index . 4 | plainify | htmlUnescape | strings.TrimSpace)
       ) }}
     {{- end }}
   {{- end }}

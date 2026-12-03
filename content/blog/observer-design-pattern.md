@@ -4,7 +4,7 @@ title: "The Observer Design Pattern in Swift: Mastering Reactive Communication"
 date: "2026-06-27T10:00:00+05:30"
 draft: false
 tags: ["Swift", "Architecture", "Behavioral Design Patterns", "Reactive"]
-categories: ["Design Patterns"]
+categories: ["Architecture & Patterns"]
 keyPoints:
   - "Observer is a one-to-many subscription: the subject broadcasts changes without knowing who is listening."
   - "Constrain the observer protocol to `AnyObject` and hold observers weakly, or the subject keeps dismissed screens alive."

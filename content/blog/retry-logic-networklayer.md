@@ -4,7 +4,7 @@ title: "Resilient Networking in Swift: Building a Retry Mechanism"
 date: "2026-07-06T12:00:00+05:30"
 draft: false
 tags: ["Swift", "Networking", "Architecture", "Concurrency", "Async/Await"]
-categories: ["Architecture"]
+categories: ["Architecture & Patterns"]
 keyPoints:
   - "Retry only transient failures: timeouts, dropped connections and HTTP 500, 502, 503 and 504."
   - "Never retry 4xx client errors, business-rule errors, or a task the user cancelled."

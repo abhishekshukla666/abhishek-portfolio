@@ -4,7 +4,7 @@ title: "The Singleton Design Pattern in Swift: Why, How, and When NOT to Use It"
 date: "2026-06-23T05:47:17+05:30"
 draft: false
 tags: ["Swift", "Architecture", "Creational Design Patterns"]
-categories: ["Design Patterns"]
+categories: ["Architecture & Patterns"]
 keyPoints:
   - "A singleton is one shared instance with a global point of access."
   - "In Swift: a `final class`, a `static let shared` (lazy and thread-safe by default) and a `private init()`."

@@ -4,7 +4,7 @@ title: "Understanding SOLID Principles in Swift: Violations, Fixes, and Real-Wor
 date: "2026-06-22T14:52:03+05:30"
 draft: false
 tags: ["Swift", "Architecture", "SOLID"]
-categories: ["Architecture"]
+categories: ["Architecture & Patterns"]
 keyPoints:
   - "Single Responsibility: a class has one reason to change — split validation, persistence and notification apart."
   - "Open/Closed: add behaviour through a protocol, such as a shipping strategy, not another `else if`."

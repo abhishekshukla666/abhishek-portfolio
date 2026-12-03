@@ -164,3 +164,20 @@ const openQuestionFromHash = () => {
 };
 openQuestionFromHash();
 window.addEventListener('hashchange', openQuestionFromHash);
+
+// Topic page: filter questions by level, hiding section headings left with no questions.
+document.querySelectorAll('[data-level-filter]').forEach((group) => {
+  const list = document.querySelector('.qa-list');
+  group.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-level]');
+    if (!button || !list) return;
+    group.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === button));
+    const level = button.dataset.level;
+    list.querySelectorAll('details.qa').forEach((qa) => { qa.hidden = !!level && qa.dataset.level !== level; });
+    list.querySelectorAll(':scope > h2').forEach((heading) => {
+      let next = heading.nextElementSibling, visible = false;
+      while (next && next.tagName !== 'H2') { if (next.matches('details.qa') && !next.hidden) visible = true; next = next.nextElementSibling; }
+      heading.hidden = !visible;
+    });
+  });
+});
