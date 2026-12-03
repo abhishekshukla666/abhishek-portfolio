@@ -3,10 +3,11 @@ title: "Nitya Panchangam"
 weight: 1
 status: live
 statusLabel: "Live on the App Store"
+promo: "projects/nitya-panchangam/promo-v2.jpg"
 icon: "projects/icons/nitya-panchangam.png"
-summary: "A Hindu calendar that calculates sunrise, tithi, nakshatra and festivals for your exact location — with real astronomical math, on iPhone, Apple Watch and the home screen."
+summary: "A Hindu calendar that calculates sunrise, tithi, nakshatra and festivals for your exact location — with real astronomical math, on iPhone, Mac, Apple Watch and the home screen."
 cardSummary: "A Hindu calendar with real astronomical math — sunrise, tithi, nakshatra and festivals for your exact location."
-platforms: ["iPhone", "Apple Watch", "Widgets", "Android", "Wear OS"]
+platforms: ["iPhone", "Mac", "Apple Watch", "Widgets", "Android", "Wear OS"]
 languages: "6 Indian languages"
 cardStack: "SwiftUI · WidgetKit · Swiss Ephemeris"
 links:
@@ -30,7 +31,7 @@ screenshots:
     caption: "Launch"
 problemTitle: "Panchang data is only useful if it is right for where you are"
 problem: "A tithi or festival depends on the exact moment of local sunrise, so a calendar computed for one city is wrong for another. Most Panchang apps are ad-heavy, show one city's data, and do not explain where their numbers come from. I wanted a calm, accurate, bilingual Panchang that works offline and glances well on the wrist."
-role: "Sole engineer and designer — product definition, iOS, watchOS and widgets, the Android and Wear OS versions, astronomy-engine integration, localisation in six Indian languages, and both store releases."
+role: "Sole engineer and designer — product definition, iOS, macOS, watchOS and widgets, the Android and Wear OS versions, astronomy-engine integration, localisation in six Indian languages, and both store releases."
 stack: ["Swift", "SwiftUI", "Swift Concurrency", "WidgetKit", "watchOS", "Core Location", "Swiss Ephemeris (C)", "Swift Testing", "String Catalogs", "Kotlin", "Jetpack Compose"]
 problems:
   - title: "Wrapping a C astronomy library safely"

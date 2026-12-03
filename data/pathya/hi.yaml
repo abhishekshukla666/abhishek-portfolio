@@ -16,8 +16,20 @@ hero:
   over: "आयुर्वेदिक आहार मार्गदर्शिका"
   title: "अपने शरीर और ऋतु के अनुसार खाएँ।"
   lede: "पथ्य देखता है कि चरक संहिता और अन्य आयुर्वेद ग्रंथ भोजन के बारे में क्या कहते हैं, और बताता है कि आज आपके लिए क्या ठीक है: आपकी प्रकृति, ऋतु और आने वाले व्रतों के अनुसार। हर सुझाव बताता है कि वह कहाँ से आया है।"
-  soon: "जल्द ही App Store पर"
-  note: "iPhone के लिए, निःशुल्क। हिन्दी और अंग्रेज़ी में।"
+  appStore: "https://apps.apple.com/in/app/pathya-ayurvedic-food-guide/id6827911487"
+  download: "App Store से डाउनलोड करें"
+  android: "Android जल्द आ रहा है"
+  note: "iPhone के लिए निःशुल्क, Android जल्द ही। हिन्दी और अंग्रेज़ी में।"
+
+shotsLabel: "पथ्य के स्क्रीनशॉट"
+shots:
+  - { src: "projects/pathya/today.webp", caption: "आज: ऋतु, आपका दिन और भोजन का सुझाव" }
+  - { src: "projects/pathya/foods.webp", caption: "182 खाद्य पदार्थ, हर दोष के लिए आँके गए" }
+  - { src: "projects/pathya/plate-check.webp", caption: "थाली जाँच: थाली बनाएँ और देखें कि कैसी है" }
+  - { src: "projects/pathya/recipe.webp", caption: "व्यंजन, सामग्री के साथ जिसे जाँच सकें" }
+  - { src: "projects/pathya/herbs.webp", caption: "ग्रंथों में बताई जड़ी-बूटियाँ और उनका प्रभाव" }
+  - { src: "projects/pathya/seasons.webp", caption: "छह ऋतुओं का चक्र, आज के अनुसार" }
+  - { src: "projects/pathya/launch.webp", caption: "पथ्य" }
 
 pillars:
   title: "स्वयं को जानें। उसी अनुसार खाएँ। वर्ष के साथ चलें।"
@@ -99,4 +111,4 @@ faq:
     - q: "यह मेरा स्थान क्यों पूछता है?"
       a: "आपके स्थान पर सूर्योदय, तिथि, ऋतु और व्रत का समय निकालने के लिए। इसका उपयोग आपके फ़ोन पर ही होता है और यह कहीं भेजा नहीं जाता। इसके बिना पथ्य उज्जैन का पंचांग लेता है।"
     - q: "क्या Android संस्करण है?"
-      a: "अभी नहीं। पथ्य पहले iPhone के लिए है; Android संस्करण की योजना है।"
+      a: "जल्द आ रहा है। पथ्य अभी iPhone के लिए App Store पर है, और अगला Android संस्करण है।"

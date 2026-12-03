@@ -13,7 +13,7 @@ footer:
   made: "भारत में अभिषेक शुक्ला द्वारा बनाया गया।"
 themeColor: { light: "#F3F7FC", dark: "#0C1422" }
 title: "नित्य पंचांग — हिन्दू कैलेंडर और पंचांग"
-description: "हिन्दू कैलेंडर जो आपके स्थान के लिए सूर्योदय, तिथि, नक्षत्र, मुहूर्त और त्योहार आपके फ़ोन पर ही निकालता है। iPhone, Apple Watch और Android के लिए, छह भारतीय भाषाओं में।"
+description: "हिन्दू कैलेंडर जो आपके स्थान के लिए सूर्योदय, तिथि, नक्षत्र, मुहूर्त और त्योहार आपके फ़ोन पर ही निकालता है। iPhone, Mac, Apple Watch और Android के लिए, छह भारतीय भाषाओं में।"
 iconAlt: "नित्य पंचांग ऐप का आइकन"
 shotsLabel: "नित्य पंचांग के स्क्रीनशॉट"
 
@@ -24,7 +24,7 @@ hero:
   buttons:
     - { label: "App Store से डाउनलोड करें", store: apple, primary: true, url: "https://apps.apple.com/in/app/nitya-panchangam/id6798105874" }
     - { label: "Google Play पर पाएँ", store: google, url: "https://play.google.com/store/apps/details?id=com.shukla.nityapanchangam" }
-  note: "निःशुल्क, बिना विज्ञापन। iPhone, Apple Watch और Android। हिन्दी, अंग्रेज़ी, गुजराती, कन्नड़, तेलुगु और मराठी में।"
+  note: "निःशुल्क, बिना विज्ञापन। iPhone, Mac, Apple Watch और Android। हिन्दी, अंग्रेज़ी, गुजराती, कन्नड़, तेलुगु और मराठी में।"
 
 shots:
   - { src: "projects/nitya-panchangam/today.webp", caption: "आज: तिथि, पक्ष, मास और संवत्" }
@@ -60,6 +60,8 @@ features:
       text: "होम स्क्रीन और लॉक स्क्रीन विजेट, जो तिथि, नक्षत्र या मुहूर्त बदलने के ठीक उसी क्षण बदलते हैं।"
     - title: "Apple Watch"
       text: "छह स्क्रीन — आज, मुहूर्त, पंचांग, अभी, सूर्य और चंद्र, ग्रह — मुहूर्त कॉम्प्लिकेशन, और अगले शुभ मुहूर्त से पहले याद दिलाना।"
+    - title: "Mac पर भी"
+      text: "Mac के लिए भी ऐप, iPhone जैसी ही गणना, त्योहार और मुहूर्त के साथ।"
     - title: "छह भाषाएँ"
       text: "पूरा ऐप हिन्दी, अंग्रेज़ी, गुजराती, कन्नड़, तेलुगु या मराठी में।"
     - title: "हर सुबह घंटी"

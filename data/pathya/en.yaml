@@ -16,8 +16,20 @@ hero:
   over: "Ayurvedic food guide"
   title: "Eat for your body and the season."
   lede: "Pathya reads what the Charaka Samhita and other Ayurvedic texts say about food, and tells you what suits you today: for your Prakriti, the season and the vrat days ahead. Every tip shows where it comes from."
-  soon: "Coming soon on the App Store"
-  note: "Free, for iPhone. In English and Hindi."
+  appStore: "https://apps.apple.com/in/app/pathya-ayurvedic-food-guide/id6827911487"
+  download: "Download on the App Store"
+  android: "Android coming soon"
+  note: "Free for iPhone, with Android coming soon. In English and Hindi."
+
+shotsLabel: "Screenshots of Pathya"
+shots:
+  - { src: "projects/pathya/today.webp", caption: "Today: the season, your day and a meal idea" }
+  - { src: "projects/pathya/foods.webp", caption: "182 foods, each rated for every dosha" }
+  - { src: "projects/pathya/plate-check.webp", caption: "Plate Check: build a thali and see how it fits" }
+  - { src: "projects/pathya/recipe.webp", caption: "Recipes, with ingredients you can check" }
+  - { src: "projects/pathya/herbs.webp", caption: "Herbs the texts name, and what they do" }
+  - { src: "projects/pathya/seasons.webp", caption: "The six-season wheel, turned to today" }
+  - { src: "projects/pathya/launch.webp", caption: "Pathya" }
 
 pillars:
   title: "Know yourself. Eat for it. Move with the year."
@@ -99,4 +111,4 @@ faq:
     - q: "Why does it ask for my location?"
       a: "To work out sunrise, the tithi, the season and vrat timings where you are. It's used on your phone and never sent anywhere. Without it, Pathya uses Ujjain's calendar."
     - q: "Is there an Android version?"
-      a: "Not yet. Pathya is for iPhone first; an Android version is planned."
+      a: "It's coming soon. Pathya is on the App Store for iPhone now, and the Android version is next."

@@ -13,7 +13,7 @@ footer:
   made: "Made in India by Abhishek Shukla."
 themeColor: { light: "#F3F7FC", dark: "#0C1422" }
 title: "Nitya Panchangam — Hindu calendar and panchang"
-description: "A Hindu calendar that works out sunrise, tithi, nakshatra, muhurat and festivals for exactly where you are, on your phone. For iPhone, Apple Watch and Android, in six Indian languages."
+description: "A Hindu calendar that works out sunrise, tithi, nakshatra, muhurat and festivals for exactly where you are, on your phone. For iPhone, Mac, Apple Watch and Android, in six Indian languages."
 iconAlt: "The Nitya Panchangam app icon"
 shotsLabel: "Screenshots of Nitya Panchangam"
 
@@ -24,7 +24,7 @@ hero:
   buttons:
     - { label: "Download on the App Store", store: apple, primary: true, url: "https://apps.apple.com/in/app/nitya-panchangam/id6798105874" }
     - { label: "Get it on Google Play", store: google, url: "https://play.google.com/store/apps/details?id=com.shukla.nityapanchangam" }
-  note: "Free, with no ads. iPhone, Apple Watch and Android. In Hindi, English, Gujarati, Kannada, Telugu and Marathi."
+  note: "Free, with no ads. iPhone, Mac, Apple Watch and Android. In Hindi, English, Gujarati, Kannada, Telugu and Marathi."
 
 shots:
   - { src: "projects/nitya-panchangam/today.webp", caption: "Today: the tithi, paksha, month and samvat" }
@@ -60,6 +60,8 @@ features:
       text: "Home Screen and Lock Screen widgets that update at the exact moment a tithi, nakshatra or muhurat changes."
     - title: "Apple Watch"
       text: "Six screens — Today, Muhurat, Panchang, Now, Sun and Moon, Grahas — a muhurat complication, and a reminder before the next good muhurat."
+    - title: "On your Mac"
+      text: "A Mac app too, with the same calculations, festivals and muhurats as on your iPhone."
     - title: "Six languages"
       text: "The whole app in Hindi, English, Gujarati, Kannada, Telugu or Marathi."
     - title: "A bell each morning"

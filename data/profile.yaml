@@ -5,7 +5,7 @@ role: Senior iOS Engineer
 kicker: Senior iOS Engineer · 12+ years · Swift, SwiftUI, Concurrency
 intro: >-
   I build iOS apps that stay fast, correct and easy to change long after launch —
-  from payments, insurance and aviation apps to my own apps on iPhone and Apple Watch.
+  from payments, insurance and aviation apps to my own apps on iPhone, Mac, Apple Watch and Android.
   I care about Swift Concurrency done right, clear architecture, and tests that make change safe.
 openTo: Open to Lead and Senior iOS roles
 location: Gurugram, India
@@ -24,7 +24,7 @@ highlights:
   - value: 10% → 60%
     label: Test coverage, as iOS lead
   - value: 3 apps of my own
-    label: 2 live · 1 coming soon
+    label: All 3 live · iPhone, Mac and Android
 
 education:
   degree: Bachelor of Science, Computer Science
