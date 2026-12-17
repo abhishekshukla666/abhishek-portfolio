@@ -26,7 +26,7 @@ and none of it leaves your phone.
 | Your Prakriti quiz answers and result, or a dosha you pick yourself | To work out which foods suit your constitution |
 | Whether you keep a Jain diet, follow Chaturmas, your month system and Ekadashi tradition | To show the foods, customs and dates that fit how you live |
 | Food allergies and intolerances | To hide foods you can't eat |
-| Health details you choose to add (pregnancy or breastfeeding, diabetes, high blood pressure, regular medication) | To be more careful: adjusting some foods' verdicts and holding back fasting plans |
+| Health details you choose to add (pregnancy or breastfeeding, diabetes, high blood pressure, a thyroid condition, regular medication) | To be more careful: adjusting some foods' verdicts and holding back fasting plans |
 | Reminder choices | To send meal, season and vrat reminders |
 | Your language, and small app settings (whether you've seen the tour, which guide chapters you've read, when you accepted the terms) | To keep the app as you left it |
 
