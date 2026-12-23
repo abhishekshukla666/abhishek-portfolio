@@ -4,7 +4,7 @@ pathyaLang: en
 otherUrl: /pathya/hi/privacy/
 description: "Privacy Policy for Pathya, the Ayurvedic food guide app for iPhone and Android."
 aliases: ["/pathya-privacy-policy/"]
-meta: "Effective 28 November 2026"
+meta: "Effective 23 December 2026"
 ---
 
 
