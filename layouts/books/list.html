@@ -60,6 +60,7 @@
 </section>
 
 {{- with $latest }}
+{{- $b := index (where $books "slug" .File.ContentBaseName) 0 }}
 {{- $body := index (split .RawContent "\n## Sources") 0 }}
 {{- $full := partial "books/minutes.html" $body }}
 {{- $quick := 0 }}{{ $take := "" }}
@@ -75,7 +76,7 @@
     </div>
     <ul>
       {{- range slice (dict "m" $quick "t" "Cheat sheet" "d" "The lessons, the actions and the one thing to remember.") (dict "m" (partial "books/minutes.html" $take) "t" "Gist and key takeaways" "d" "Each idea with an example and something to do today.") (dict "m" $full "t" "Full digest" "d" "Every chapter, the frameworks, an action plan and an honest critique.") }}
-      <li><b>{{ .m }} min</b><div><h3>{{ .t }}</h3><p>{{ .d }}</p><i style="{{ printf "width:%.0f%%;background:#F8B90C" (mul 100.0 (div (float .m) $full)) | safeCSS }}"></i></div></li>
+      <li><b>{{ .m }} min</b><div><h3>{{ .t }}</h3><p>{{ .d }}</p><i style="{{ printf "width:%.0f%%;background:%s" (mul 100.0 (div (float .m) $full)) $b.bg | safeCSS }}"></i></div></li>
       {{- end }}
     </ul>
   </div>

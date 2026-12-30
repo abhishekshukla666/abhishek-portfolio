@@ -456,7 +456,7 @@ button.chip { font: 500 15px Inter, system-ui, sans-serif; cursor: pointer; }
 .bk-sec[hidden], .bk-toc[hidden] { display: none; }
 .bk-sec + .bk-sec { border-top: 1px solid var(--border); margin-top: 52px; padding-top: 48px; }
 .bk-sec h2 { font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -.018em; margin-bottom: 18px; }
-.bk-text p + p, .bk-text p + ul, .bk-text ul + p, .bk-text p + ol, .bk-text .bk-table + p { margin-top: 14px; }
+.bk-text p + p, .bk-text p + ul, .bk-text ul + p, .bk-text ol + p, .bk-text p + ol, .bk-text .bk-table + p { margin-top: 14px; }
 .bk-text ul, .bk-text ol { margin: 0; padding-left: 20px; }
 .bk-text li + li { margin-top: 8px; }
 .bk-text a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
@@ -495,7 +495,6 @@ button.chip { font: 500 15px Inter, system-ui, sans-serif; cursor: pointer; }
 .bk-cheat { background: var(--bk-ink); color: var(--bk); border: 1px solid color-mix(in srgb, var(--bk) 35%, transparent); border-radius: 16px; padding: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
 .bk-cheat > div:nth-child(n+3) { grid-column: 1 / -1; }
 .bk-cheat h3 { font-size: 20px; line-height: 28px; font-weight: 600; margin-bottom: 10px; }
-.bk-cheat li, .bk-cheat p { color: color-mix(in srgb, var(--bk) 30%, #fff); }
 .bk-cheat blockquote { margin: 0; font-size: 22px; line-height: 32px; }
 
 @media (max-width: 1080px) {

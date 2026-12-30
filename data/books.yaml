@@ -10,6 +10,6 @@
 - { slug: how-to-win-friends-and-influence-people, title: "How to Win Friends & Influence People", author: "Dale Carnegie", year: 1936, category: relationships, topic: "People skills", bg: "#1F5E3F", fg: "#F4E3B2" }
 - { slug: the-four-agreements, title: "The Four Agreements", author: "Don Miguel Ruiz", year: 1997, category: mindset, topic: Beliefs, bg: "#5B3A1E", fg: "#F3C969" }
 - { slug: the-subtle-art-of-not-giving-a-fck, title: "The Subtle Art of Not Giving a F*ck", author: "Mark Manson", year: 2016, category: mindset, topic: Values, bg: "#1B1B1F", fg: "#FF8A4C" }
-- { slug: you-are-a-badass, title: "You Are a Badass", author: "Jen Sincero", year: 2013, category: self-improvement, topic: Confidence, bg: "#C92461", fg: "#FFE9F1" }
+- { slug: you-are-a-badass, title: "You Are a Badass", author: "Jen Sincero", year: 2013, category: self-improvement, topic: Confidence, bg: "#BD1E58", fg: "#FFE9F1" }
 - { slug: the-gifts-of-imperfection, title: "The Gifts of Imperfection", author: "Brené Brown", year: 2010, category: mindset, topic: Self-worth, bg: "#C9DDF2", fg: "#1D3A66" }
 - { slug: the-life-changing-magic-of-tidying-up, title: "The Life-Changing Magic of Tidying Up", author: "Marie Kondo", year: 2010, category: home-life, topic: Tidying, bg: "#F2D9DC", fg: "#6B2337" }
