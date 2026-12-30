@@ -490,6 +490,8 @@ button.chip { font: 500 15px Inter, system-ui, sans-serif; cursor: pointer; }
 .bk-steps ol strong { font-size: 17px; margin-top: auto; padding-top: 14px; }
 .bk-text .bk-plan { list-style: none; padding: 0; margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
 .bk-plan > li { margin: 0 !important; border-top: 6px solid var(--bk); padding-top: 14px; font-size: 16px; line-height: 25px; }
+[data-theme="dark"] .bk-plan > li { border-top-color: color-mix(in srgb, var(--bk) 50%, var(--bk-ink)); }
+[data-theme="dark"] .bk-steps ol li { box-shadow: inset 0 0 0 1px var(--border); }
 .bk-plan h3 { font-size: 20px; line-height: 28px; font-weight: 600; margin-bottom: 8px; }
 .bk-plan ul { list-style: disc; }
 .bk-cheat { background: var(--bk-ink); color: var(--bk); border: 1px solid color-mix(in srgb, var(--bk) 35%, transparent); border-radius: 16px; padding: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
