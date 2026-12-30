@@ -10,6 +10,7 @@ menu:
     - { identifier: experience, name: Experience, url: /experience/, weight: 30 }
     - { identifier: writing, name: Writing, url: /blog/, weight: 40 }
     - { identifier: notes, name: Notes, url: /notes/, weight: 50 }
+    - { identifier: books, name: Books, url: /books/, weight: 60 }
 
 params:
   description: "Abhishek Shukla — Senior iOS Engineer. Swift, SwiftUI and Swift Concurrency; apps on iPhone, Apple Watch and Android; articles on building iOS apps."

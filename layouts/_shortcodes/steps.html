@@ -1,0 +1,12 @@
+{{- /* Steps with two views and a switch. Lines: name | what happens | text in view one | text in view two */ -}}
+<div class="bk-steps" data-steps>
+  <div class="chips" role="group" aria-label="Show steps for">
+    <button class="chip on" type="button" data-view="0" aria-pressed="true">{{ .Get 0 }}</button>
+    <button class="chip" type="button" data-view="1" aria-pressed="false">{{ .Get 1 }}</button>
+  </div>
+  <ol>
+    {{- range split (strings.TrimSpace .Inner) "\n" }}{{ $c := split . "|" }}
+    <li><b>{{ strings.TrimSpace (index $c 0) }}</b><span>{{ strings.TrimSpace (index $c 1) }}</span><strong data-in="0">{{ strings.TrimSpace (index $c 2) }}</strong><strong data-in="1" hidden>{{ strings.TrimSpace (index $c 3) }}</strong></li>
+    {{- end }}
+  </ol>
+</div>

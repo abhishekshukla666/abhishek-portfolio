@@ -1,14 +1,15 @@
 {{- /* /index.json: what the search page searches.
-       One entry per article and DSA note (full text), plus one entry per question from
+       One entry per article, DSA note and book digest (full text), plus one entry per question from
        content/questions, linking to that question on its topic's Notes page. */ -}}
 {{- $items := slice }}
-{{- range where site.RegularPages "Section" "in" (slice "blog" "dsa") }}
+{{- range where site.RegularPages "Section" "in" (slice "blog" "dsa" "books") }}
   {{- $page := . }}
   {{- $topic := partial "site/topic-of.html" . }}
+  {{- $label := "" }}{{ if eq .Section "books" }}{{ $label = "Book" }}{{ else if $topic }}{{ $label = $topic.name }}{{ end }}
   {{- $items = $items | append (dict
       "title" .Title
       "url" .RelPermalink
-      "topic" (cond (ne $topic false) $topic.name "")
+      "topic" $label
       "notes" (.Params.keyPoints | default slice)
       "text" (.Plain | htmlUnescape | strings.TrimSpace)
   ) }}

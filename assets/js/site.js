@@ -181,3 +181,77 @@ document.querySelectorAll('[data-level-filter]').forEach((group) => {
     });
   });
 });
+
+// Books shelf: pick a category, then a topic inside it. The category is kept in the address (#work).
+const shelf = document.querySelector('[data-books]');
+if (shelf) {
+  const press = (buttons, on) => buttons.forEach((b) => {
+    b.classList.toggle('on', b === on);
+    b.setAttribute('aria-pressed', String(b === on));
+  });
+  const cats = [...shelf.querySelectorAll('button[data-cat]')];
+  const rows = [...shelf.querySelectorAll('[data-topics]')];
+  const books = [...shelf.querySelectorAll('.bk-grid li')];
+  const count = shelf.querySelector('[data-count]');
+  const show = (cat, topic) => {
+    press(cats, cats.find((b) => b.dataset.cat === cat));
+    rows.forEach((row) => {
+      row.hidden = row.dataset.topics !== cat;
+      const topics = [...row.querySelectorAll('button')];
+      press(topics, topics.find((b) => b.dataset.topic === topic));
+    });
+    let n = 0;
+    books.forEach((li) => {
+      li.hidden = !((!cat || li.dataset.cat === cat) && (!topic || li.dataset.topic === topic));
+      if (!li.hidden) n += 1;
+    });
+    count.textContent = `${n} ${n === 1 ? 'book' : 'books'}`;
+  };
+  const fromAddress = () => {
+    const cat = location.hash.slice(1);
+    show(cats.some((b) => b.dataset.cat === cat) ? cat : '', '');
+  };
+  cats.forEach((b) => b.addEventListener('click', () => {
+    show(b.dataset.cat, '');
+    try { history.replaceState(null, '', b.dataset.cat ? `#${b.dataset.cat}` : location.pathname); } catch (e) { /* the filter still works */ }
+  }));
+  rows.forEach((row) => row.addEventListener('click', (event) => {
+    const b = event.target.closest('button');
+    if (b) show(row.dataset.topics, b.dataset.topic);
+  }));
+  window.addEventListener('hashchange', fromAddress);
+  shelf.querySelector('.bk-filters').hidden = false;
+  fromAddress();
+}
+
+// Digest pages: full digest or cheat sheet only, and the contents list folded away on phones.
+const book = document.querySelector('[data-book]');
+if (book) {
+  const toc = book.querySelector('.bk-toc');
+  const phone = window.matchMedia('(max-width: 720px)');
+  const fold = () => { toc.open = !phone.matches; };
+  fold();
+  phone.addEventListener('change', fold);
+  toc.addEventListener('click', (event) => {
+    if (event.target.closest('a')) { if (phone.matches) toc.open = false; } else if (!phone.matches) event.preventDefault();
+  });
+  const seg = book.querySelector('.bk-seg');
+  seg.hidden = false;
+  seg.addEventListener('click', (event) => {
+    const b = event.target.closest('button');
+    if (!b) return;
+    const quick = b.dataset.read === 'quick';
+    seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    book.querySelectorAll('.bk-sec').forEach((s) => { s.hidden = quick && s.id !== 'cheat-sheet'; });
+    toc.hidden = quick;
+    book.classList.toggle('quick', quick);
+  });
+}
+
+document.querySelectorAll('[data-steps]').forEach((steps) => {
+  const views = [...steps.querySelectorAll('[data-view]')];
+  views.forEach((b) => b.addEventListener('click', () => {
+    views.forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+    steps.querySelectorAll('[data-in]').forEach((s) => { s.hidden = s.dataset.in !== b.dataset.view; });
+  }));
+});

@@ -1,0 +1,6 @@
+# The categories on /books/, in display order. A category shows once a book in data/books.yaml uses it.
+- { slug: self-improvement, name: "Self-improvement" }
+- { slug: mindset, name: "Mindset and wellbeing" }
+- { slug: work, name: "Work and focus" }
+- { slug: relationships, name: "Relationships" }
+- { slug: home-life, name: "Home and life" }

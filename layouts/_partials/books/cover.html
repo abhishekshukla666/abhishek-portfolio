@@ -1,0 +1,7 @@
+{{- /* A drawn cover. Context: dict "book" (entry from data/books.yaml) "flip" (true swaps the two colours). */ -}}
+{{- $b := .book }}{{ $bg := $b.bg }}{{ $fg := $b.fg }}{{ if .flip }}{{ $bg = $b.fg }}{{ $fg = $b.bg }}{{ end -}}
+<div class="bk-cover" style="{{ printf "background:%s;color:%s" $bg $fg | safeCSS }}" aria-hidden="true">
+  <span class="bk-ct{{ if gt (len $b.title) 26 }} long{{ end }}">{{ $b.title }}</span>
+  {{ with resources.Get (printf "books/%s.svg" $b.slug) }}{{ .Content | safeHTML }}{{ end }}
+  <span class="bk-ca">{{ $b.author }}</span>
+</div>

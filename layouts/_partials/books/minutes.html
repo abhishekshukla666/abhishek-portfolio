@@ -1,0 +1,2 @@
+{{- /* Reading time in minutes at 220 words a minute. Context: markdown text. */ -}}
+{{- return (math.Max 1 (math.Round (div (float (. | countwords)) 220.0))) -}}

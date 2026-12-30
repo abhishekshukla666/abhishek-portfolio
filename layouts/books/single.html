@@ -1,0 +1,93 @@
+{{- /* A digest. The markdown is split on "## " into sections and on "### " into parts:
+       see archetypes/books.md for the headings this layout expects. */ -}}
+{{- define "main" }}
+{{- $page := . }}
+{{- $slug := .File.ContentBaseName }}
+{{- $b := index (where hugo.Data.books "slug" $slug) 0 }}
+{{- if not $b }}{{ errorf "content/books/%s.md has no entry in data/books.yaml" $slug }}{{ end }}
+{{- $block := dict "display" "block" }}
+{{- $secs := slice }}
+{{- range after 1 (split (printf "\n%s" .RawContent) "\n## ") }}
+  {{- $p := split . "\n" }}
+  {{- $name := strings.TrimSpace (index $p 0) }}
+  {{- $secs = $secs | append (dict "name" $name "id" (anchorize $name) "body" (delimit (after 1 $p) "\n")) }}
+{{- end }}
+{{- $folds := slice "key-takeaways" "chapter-by-chapter" "use-it-in-your-life" "critical-view" }}
+{{- $quick := 1 }}{{ range where $secs "id" "cheat-sheet" }}{{ $quick = partial "books/minutes.html" .body }}{{ end }}
+<article class="bk-page" style="{{ printf "--bk:%s;--bk-ink:%s" $b.bg $b.fg | safeCSS }}" data-book>
+  <header class="bk-hero">
+    <div class="wrap">
+      <div class="bk-intro">
+        <a class="bk-back" href="{{ "books/" | relURL }}">All books</a>
+        <h1>{{ .Title }}</h1>
+        <p class="bk-by">{{ $b.author }}, {{ $b.year }}</p>
+        <p class="bk-lead">{{ .Params.summary }}</p>
+        <div class="bk-seg" role="group" aria-label="How much to read" hidden>
+          <button type="button" data-read="full" aria-pressed="true">Full digest, {{ partial "books/minutes.html" (index (split .RawContent "\n## Sources") 0) }} min</button>
+          <button type="button" data-read="quick" aria-pressed="false">Cheat sheet, {{ $quick }} min</button>
+        </div>
+      </div>
+      <div class="bk-shelf">{{ partial "books/cover.html" (dict "book" $b "flip" true) }}</div>
+    </div>
+  </header>
+  <div class="wrap bk-body">
+    <details class="bk-toc" open>
+      <summary>Contents</summary>
+      <nav aria-label="Contents">{{ range $secs }}<a href="#{{ .id }}">{{ .name }}</a>{{ end }}</nav>
+    </details>
+    <div class="bk-text">
+      {{- range $secs }}
+      {{- $id := .id }}
+      {{- $parts := split (printf "\n%s" .body) "\n### " }}
+      {{- $lead := index $parts 0 }}
+      <section id="{{ $id }}" class="bk-sec">
+        <h2>{{ .name }}</h2>
+        {{- if eq $id "at-a-glance" }}
+        <dl>
+          {{- range findRESubmatch `(?m)^\| \*\*(.+?)\*\* \| (.+?) \|$` $lead }}<div><dt>{{ index . 1 }}</dt><dd>{{ index . 2 | $page.RenderString }}</dd></div>{{ end }}
+        </dl>
+        <div class="bk-note">{{ replaceRE `(?m)^\|.*$` "" $lead | $page.RenderString $block }}</div>
+        {{- else if eq $id "action-plan" }}
+        {{ replaceRE `(?m)^\|.*$` "" $lead | $page.RenderString $block }}
+        <ol class="bk-plan">
+          {{- range findRESubmatch `(?m)^\| \*\*(.+?)\*\*(.*?) \| (.+?) \|$` $lead }}
+          <li><h3>{{ index . 1 }}</h3><ul>{{ range findRE `[^.]+(?:\.|$)` (index . 3) }}{{ with strings.TrimSpace . }}<li>{{ . | $page.RenderString }}</li>{{ end }}{{ end }}</ul></li>
+          {{- end }}
+        </ol>
+        {{- else }}
+        {{ $lead | $page.RenderString $block }}
+        {{- end }}
+        {{- if eq $id "cheat-sheet" }}<div class="bk-cheat">{{ end }}
+        {{- range $i, $part := after 1 $parts }}
+        {{- $l := split $part "\n" }}
+        {{- $h := index $l 0 | $page.RenderString }}
+        {{- $text := delimit (after 1 $l) "\n" }}
+        {{- if eq $id "cheat-sheet" }}
+          <div><h3>{{ $h }}</h3>{{ $text | $page.RenderString $block }}</div>
+        {{- else if in $folds $id }}
+        <details class="bk-fold"{{ if and (eq $i 0) (ne $id "chapter-by-chapter") (ne $id "use-it-in-your-life") }} open{{ end }}>
+          <summary><h3>{{ $h }}</h3></summary>
+          <div>
+          {{- if eq $id "key-takeaways" }}
+            {{- range findRESubmatch `(?m)^- \*\*(.+?):\*\* (.+)$` $text }}
+            {{- $k := index . 1 }}{{ $v := index . 2 | $page.RenderString }}
+            {{- if eq $k "Key insight" }}<p class="bk-key">{{ $v }}</p>
+            {{- else if eq $k "Action step" }}<p class="bk-act"><b>Do this today.</b> {{ $v }}</p>
+            {{- else if eq $k "Explanation" }}<p>{{ $v }}</p>
+            {{- else }}<p><b>{{ $k }}.</b> {{ $v }}</p>{{ end }}
+            {{- end }}
+          {{- else }}{{ $text | $page.RenderString $block }}{{ end }}
+          </div>
+        </details>
+        {{- else }}
+        <h3 class="bk-sub">{{ $h }}</h3>
+        {{ $text | $page.RenderString $block }}
+        {{- end }}
+        {{- end }}
+        {{- if eq $id "cheat-sheet" }}</div>{{ end }}
+      </section>
+      {{- end }}
+    </div>
+  </div>
+</article>
+{{- end }}

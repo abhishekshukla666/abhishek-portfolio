@@ -1,0 +1,84 @@
+{{- define "main" }}
+{{- $books := hugo.Data.books }}
+{{- $pages := dict }}{{ range .RegularPages }}{{ $pages = merge $pages (dict .File.ContentBaseName .) }}{{ end }}
+{{- $latest := index .RegularPages.ByDate.Reverse 0 }}
+{{- with $latest }}
+{{- $slug := .File.ContentBaseName }}
+{{- $b := index (where $books "slug" $slug) 0 }}
+<section class="bk-hero shelf" style="{{ printf "--bk:%s;--bk-ink:%s" $b.bg $b.fg | safeCSS }}">
+  <div class="wrap">
+    <div class="bk-intro">
+      <h1 class="t-display">{{ $.Params.heading }}</h1>
+      <p class="bk-lead">{{ $.Description }}</p>
+      <p class="bk-latest"><b>Latest: {{ $b.title }} by {{ $b.author }}</b>{{ .Params.summary }}</p>
+      <a class="btn bk-btn" href="{{ .RelPermalink }}">Read the digest, {{ partial "books/minutes.html" (index (split .RawContent "\n## Sources") 0) }} min</a>
+    </div>
+    <div class="bk-shelf" aria-hidden="true">
+      {{ partial "books/cover.html" (dict "book" $b "flip" true) }}
+      {{- $n := 0 }}
+      {{- range $books }}{{ if and (ne .slug $slug) (lt (len .title) 24) (lt $n 5) }}{{ $n = add $n 1 }}
+      <span class="bk-spine" style="{{ printf "background:%s;color:%s" .bg .fg | safeCSS }}">{{ .title }}</span>
+      {{- end }}{{ end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
+<section class="wrap bk-list" data-books>
+  <h2 class="t-h2">The shelf</h2>
+  <div class="bk-filters" hidden>
+    <div class="chips" role="group" aria-label="Category">
+      <button class="chip on" type="button" data-cat="" aria-pressed="true">All <span class="n">{{ len $books }}</span></button>
+      {{- range hugo.Data.book_categories }}{{ with where $books "category" .slug }}
+      <button class="chip" type="button" data-cat="{{ (index . 0).category }}" aria-pressed="false">{{ (index (where hugo.Data.book_categories "slug" (index . 0).category) 0).name }} <span class="n">{{ len . }}</span></button>
+      {{- end }}{{ end }}
+    </div>
+    {{- range hugo.Data.book_categories }}
+    {{- $topics := slice }}{{ range where $books "category" .slug }}{{ $topics = $topics | append .topic }}{{ end }}{{ $topics = uniq $topics }}
+    {{- if gt (len $topics) 1 }}
+    <div class="chips bk-topics" role="group" aria-label="Topics in {{ .name }}" data-topics="{{ .slug }}" hidden>
+      <button class="chip on" type="button" data-topic="" aria-pressed="true">All topics</button>
+      {{- range $topics }}
+      <button class="chip" type="button" data-topic="{{ . }}" aria-pressed="false">{{ . }}</button>
+      {{- end }}
+    </div>
+    {{- end }}{{ end }}
+    <p class="sr" role="status" data-count></p>
+  </div>
+  <ul class="bk-grid">
+    {{- range $books }}
+    {{- $b := . }}
+    <li data-cat="{{ .category }}" data-topic="{{ .topic }}">
+      {{- with index $pages .slug }}
+      <a href="{{ .RelPermalink }}">{{ partial "books/cover.html" (dict "book" $b) }}<h3>{{ $b.title }}</h3><span class="by">{{ $b.author }}</span><span class="st ready">{{ partial "books/minutes.html" (index (split .RawContent "\n## Sources") 0) }} min read</span></a>
+      {{- else }}
+      <div>{{ partial "books/cover.html" (dict "book" $b) }}<h3>{{ $b.title }}</h3><span class="by">{{ $b.author }}</span><span class="st">Coming</span></div>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+</section>
+
+{{- with $latest }}
+{{- $body := index (split .RawContent "\n## Sources") 0 }}
+{{- $full := partial "books/minutes.html" $body }}
+{{- $quick := 0 }}{{ $take := "" }}
+{{- range after 1 (split (printf "\n%s" $body) "\n## ") }}
+  {{- if hasPrefix . "Cheat sheet" }}{{ $quick = partial "books/minutes.html" . }}{{ end }}
+  {{- if or (hasPrefix . "The gist") (hasPrefix . "Key takeaways") }}{{ $take = print $take . }}{{ end }}
+{{- end }}
+<section class="bk-ways">
+  <div class="wrap">
+    <div class="stack g16">
+      <h2 class="t-h2">Read as much as you have time for</h2>
+      <p class="muted">Every digest has the same ten sections, so you always know where to look. Times are for {{ .Title }}.</p>
+    </div>
+    <ul>
+      {{- range slice (dict "m" $quick "t" "Cheat sheet" "d" "The lessons, the actions and the one thing to remember.") (dict "m" (partial "books/minutes.html" $take) "t" "Gist and key takeaways" "d" "Each idea with an example and something to do today.") (dict "m" $full "t" "Full digest" "d" "Every chapter, the frameworks, an action plan and an honest critique.") }}
+      <li><b>{{ .m }} min</b><div><h3>{{ .t }}</h3><p>{{ .d }}</p><i style="{{ printf "width:%.0f%%;background:#F8B90C" (mul 100.0 (div (float .m) $full)) | safeCSS }}"></i></div></li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{- end }}
+{{- end }}
