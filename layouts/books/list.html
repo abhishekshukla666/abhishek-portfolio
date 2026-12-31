@@ -10,7 +10,7 @@
     <div class="bk-intro">
       <h1 class="t-display">{{ $.Params.heading }}</h1>
       <p class="bk-lead">{{ $.Description }}</p>
-      <p class="bk-latest"><b>Latest: {{ $b.title }} by {{ $b.author }}</b>{{ .Params.summary }}</p>
+      <p class="bk-latest"><b>Latest: {{ $b.title }} by {{ $b.author }}</b>{{ .RawSummary }}</p>
       <a class="btn bk-btn" href="{{ .RelPermalink }}">Read the digest, {{ partial "books/minutes.html" (index (split .RawContent "\n## Sources") 0) }} min</a>
     </div>
     <div class="bk-shelf" aria-hidden="true">

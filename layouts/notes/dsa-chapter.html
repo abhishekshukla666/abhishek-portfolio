@@ -1,0 +1,22 @@
+{{- /* /notes/dsa/<chapter>/ — a pattern chapter: overview, then each sub-topic with its template and problems. */ -}}
+{{- define "main" }}
+<div class="wrap hue-{{ .Params.hue }}">
+  <div style="max-width:900px">
+    <header class="page-head stack g16" style="padding-bottom:32px">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ "notes/" | relURL }}">Notes</a><span aria-hidden="true">/</span><a href="{{ "notes/dsa/" | relURL }}">DSA</a></nav>
+      <span class="t-label dsa-ch-label">Chapter {{ .Params.chapterNum }} · {{ .Params.count }} problems</span>
+      <h1 class="t-h1">{{ .Title }}</h1>
+      <p class="t-lead dsa-lead">{{ .Params.lead | safeHTML }}</p>
+      <nav class="chips" aria-label="Sub-topics">
+        {{- range .Params.subtopics }}<a class="chip" href="#{{ .id }}">{{ .name }} <span class="n">{{ .count }}</span></a>{{ end }}
+      </nav>
+      {{- $here := .File.ContentBaseName }}
+      {{- range where hugo.Data.topics "dsaChapter" $here }}
+      <p class="t-small">Longer write-ups on this: <a href="{{ (printf "notes/%s/" .slug) | relURL }}">{{ .name }} articles</a>.</p>
+      {{- end }}
+    </header>
+    <div class="stack dsa-subs">{{ .Content }}</div>
+    <div style="height:96px"></div>
+  </div>
+</div>
+{{- end }}

@@ -26,6 +26,17 @@
       <h2 class="t-h2">{{ $group.name }}</h2>
       <span class="t-mono">{{ len $cards }} {{ cond (eq (len $cards) 1) "topic" "topics" }}{{ if $notes }} · {{ $notes }} notes{{ end }}</span>
     </div>
+    {{- if eq $group.id "dsa" }}{{ with site.GetPage "/notes/dsa" }}
+    {{- $chs := 0 }}{{ $probs := 0 }}{{ range hugo.Data.dsa.parts }}{{ range .chapters }}{{ $chs = add $chs 1 }}{{ $probs = add $probs .count }}{{ end }}{{ end }}
+    <a class="card dsa-feature" href="{{ .RelPermalink }}">
+      <div class="stack g8">
+        <span class="t-label">Pattern notes · {{ $chs }} patterns · {{ $probs }} problems · Swift</span>
+        <h3 class="t-h3">{{ .Title }}</h3>
+        <p class="t-small">Each problem worked three ways, from the obvious idea to the best one, with a traced example and the clue that points to the pattern.</p>
+      </div>
+      <span class="row g8 dsa-feature-go">Open notes {{ partial "site/icon.html" (dict "name" "arrow" "size" 16) }}</span>
+    </a>
+    {{- end }}{{ end }}
     <div class="grid-3">
       {{- range . }}
       <article class="card note-card">

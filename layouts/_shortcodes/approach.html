@@ -1,0 +1,12 @@
+{{- /* One way to solve a DSA problem: numbered header, time and space, then the idea, steps and Swift code. */ -}}
+<section class="dsa-ap card hue-{{ .Get "hue" }}" id="approach-{{ .Get "n" }}">
+  <header class="dsa-ap-head">
+    <span class="dsa-ap-n">{{ printf "%02d" (int (.Get "n")) }}</span>
+    <div class="stack g4" style="flex:1;min-width:0">
+      <span class="t-label">{{ .Get "kind" }}</span>
+      <h3 class="t-h3">{{ .Get "title" | safeHTML }}</h3>
+    </div>
+    <div class="badges"><span class="badge">Time {{ .Get "time" }}</span><span class="badge">Space {{ .Get "space" }}</span></div>
+  </header>
+  <div class="dsa-ap-body">{{ .InnerDeindent | .Page.RenderString (dict "display" "block") }}</div>
+</section>

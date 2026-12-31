@@ -1,0 +1,53 @@
+{{- /* /notes/dsa/<chapter>/<problem>/ — one problem: the question, every approach, a traced run, the pattern. */ -}}
+{{- define "main" }}
+{{- $ch := .Parent }}
+<div class="wrap hue-{{ .Params.hue }}">
+  <div class="split dsa-split">
+    <aside class="dsa-side" aria-label="Problems in {{ $ch.Title }}">
+      <a class="t-label dsa-ch-label" href="{{ $ch.RelPermalink }}">{{ .Params.chapterNum }} · {{ $ch.Title }}</a>
+      <nav class="sidenav dsa-nav">
+        {{- $cur := .RelPermalink }}{{ $last := "" }}
+        {{- range $ch.Pages.ByWeight }}
+        {{- if ne .Params.subtopic $last }}{{ $last = .Params.subtopic }}<span class="dsa-nav-sub">{{ .Params.subtopic }}</span>{{ end }}
+        <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $cur }} aria-current="page"{{ end }}>{{ .Title }}</a>
+        {{- end }}
+      </nav>
+    </aside>
+
+    <article class="stack g24 dsa-main">
+      <header class="stack g16">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ "notes/" | relURL }}">Notes</a><span aria-hidden="true">/</span><a href="{{ "notes/dsa/" | relURL }}">DSA</a><span aria-hidden="true">/</span><a href="{{ $ch.RelPermalink }}">{{ $ch.Title }}</a></nav>
+        <div class="badges">
+          {{- with .Params.lc }}<a class="badge accent" href="https://leetcode.com/problemset/?search={{ . }}" rel="noopener">LeetCode {{ . }}</a>{{ end }}
+          <span class="badge dsa-diff d-{{ lower .Params.difficulty }}">{{ .Params.difficulty }}</span>
+          {{- range .Params.tags }}<span class="badge">{{ . }}</span>{{ end }}
+        </div>
+        <h1 class="t-h1">{{ .Title }}</h1>
+        <p class="t-lead">{{ index .Params.problem 0 | safeHTML }}</p>
+      </header>
+
+      <div class="dsa-q stack g16">
+        {{- with index .Params.problem 1 }}<p class="muted">{{ . | safeHTML }}</p>{{ end }}
+        {{- with .Params.constraints }}<ul class="dsa-cons">{{ range . }}<li>{{ . | safeHTML }}</li>{{ end }}</ul>{{ end }}
+        <div class="code"><div class="code-head"><span>Example</span></div><pre class="dsa-ex">{{ strings.TrimSpace .Params.example }}</pre></div>
+        {{- with .Params.exampleNote }}<p class="t-small">{{ . | safeHTML }}</p>{{ end }}
+      </div>
+
+      <nav class="chips" aria-label="On this page">
+        <a class="chip" href="#approaches">Approaches <span class="n">{{ .Params.approachCount }}</span></a>
+        <a class="chip" href="#dry-run">Dry run</a>
+        <a class="chip" href="#comparison">Comparison</a>
+        <a class="chip" href="#pattern">Pattern</a>
+      </nav>
+
+      <div class="prose dsa-prose">{{ .Content }}</div>
+
+      <nav class="dsa-pn" aria-label="Previous and next problem">
+        {{- with .Params.prev }}<a class="card" href="{{ .url }}"><span class="t-label">Previous</span><span>{{ .title }}</span></a>{{ else }}<span></span>{{ end }}
+        {{- with .Params.next }}<a class="card next" href="{{ .url }}"><span class="t-label">Next</span><span>{{ .title }}</span></a>{{ end }}
+      </nav>
+      <div style="height:64px"></div>
+    </article>
+  </div>
+</div>
+{{- end }}
