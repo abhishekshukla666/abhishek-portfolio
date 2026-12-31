@@ -11,7 +11,7 @@
  "chapter": "String Matching",
  "chapterNum": "35",
  "chapterSlug": "string-matching",
- "hue": "coral",
+ "hue": "blue",
  "subtopic": "",
  "weight": 1,
  "technique": "s is a repeat iff s occurs inside (s + s) minus its ends",
@@ -112,4 +112,4 @@ func repeatedSubstringPattern(_ s: String) -> Bool {
 
 ## Pattern {#pattern}
 
-<div class="dsa-facts"><div class="tk hue-purple"><span class="num">Spot it</span><p>Is a string <b>periodic</b> → s in (s + s)[1…−1], or period n − lps[n − 1] divides n.</p></div><div class="tk hue-amber"><span class="num">Edge cases</span><p>Single character → false · all same letters → true · "aba" (border but not a repeat).</p></div><div class="tk hue-blue"><span class="num">Related</span><p><a href="/notes/dsa/string-matching/repeated-string-match/">#686 Repeated String Match</a> · <a href="/notes/dsa/string-matching/longest-happy-prefix/">#1392 Longest Happy Prefix</a> · #28 Find the Index of the First Occurrence</p></div><div class="tk hue-green"><span class="num">In one line</span><p>L = lps.last; L &gt; 0 && n % (n − L) == 0.</p></div></div>
+<div class="dsa-facts"><div class="tk hue-purple"><span class="num">Spot it</span><p>Is a string <b>periodic</b> → s in (s + s)[1…−1], or period n − lps[n − 1] divides n.</p></div><div class="tk hue-amber"><span class="num">Edge cases</span><p>Single character → false · all same letters → true · "aba" (border but not a repeat).</p></div><div class="tk hue-blue"><span class="num">Related</span><p><a href="/notes/dsa/string-matching/repeated-string-match/">#686 Repeated String Match</a> · <a href="/notes/dsa/string-matching/longest-happy-prefix/">#1392 Longest Happy Prefix</a> · <a href="/notes/dsa/arrays-and-strings-basics/find-the-index-of-the-first-occurrence-in-a-string/">#28 Find the Index of the First Occurrence</a></p></div><div class="tk hue-green"><span class="num">In one line</span><p>L = lps.last; L &gt; 0 && n % (n − L) == 0.</p></div></div>

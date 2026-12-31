@@ -131,7 +131,7 @@
    ]
   },
   {
-   "name": "Trees, heaps and intervals",
+   "name": "Trees, heaps, intervals and greedy",
    "hue": "green",
    "chapters": [
     {
@@ -139,6 +139,13 @@
      "name": "Binary Tree",
      "count": 67,
      "slug": "binary-tree",
+     "built": true
+    },
+    {
+     "num": "18",
+     "name": "Tries",
+     "count": 14,
+     "slug": "tries",
      "built": true
     },
     {
@@ -153,6 +160,13 @@
      "name": "Intervals",
      "count": 15,
      "slug": "intervals",
+     "built": true
+    },
+    {
+     "num": "21",
+     "name": "Greedy",
+     "count": 16,
+     "slug": "greedy",
      "built": true
     }
    ]
@@ -181,11 +195,18 @@
      "count": 35,
      "slug": "graphs-ii-paths-and-connectivity",
      "built": true
+    },
+    {
+     "num": "25",
+     "name": "Graphs III: Advanced",
+     "count": 4,
+     "slug": "graphs-iii-advanced",
+     "built": true
     }
    ]
   },
   {
-   "name": "Dynamic programming, math and strings",
+   "name": "Dynamic programming",
    "hue": "coral",
    "chapters": [
     {
@@ -200,6 +221,13 @@
      "name": "Knapsack",
      "count": 9,
      "slug": "knapsack",
+     "built": true
+    },
+    {
+     "num": "28",
+     "name": "State Machine DP",
+     "count": 4,
+     "slug": "state-machine-dp",
      "built": true
     },
     {
@@ -224,6 +252,26 @@
      "built": true
     },
     {
+     "num": "32",
+     "name": "Advanced DP",
+     "count": 18,
+     "slug": "advanced-dp",
+     "built": true
+    }
+   ]
+  },
+  {
+   "name": "Math, strings and advanced structures",
+   "hue": "blue",
+   "chapters": [
+    {
+     "num": "33",
+     "name": "Advanced Data Structures",
+     "count": 7,
+     "slug": "advanced-data-structures",
+     "built": true
+    },
+    {
      "num": "34",
      "name": "Math and Geometry",
      "count": 16,
@@ -235,6 +283,13 @@
      "name": "String Matching",
      "count": 6,
      "slug": "string-matching",
+     "built": true
+    },
+    {
+     "num": "36",
+     "name": "Advanced Algorithms",
+     "count": 4,
+     "slug": "advanced-algorithms",
      "built": true
     }
    ]

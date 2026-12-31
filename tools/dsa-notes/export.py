@@ -12,20 +12,24 @@ sys.dont_write_bytecode = True
 SITE = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent.parent
 BUILD = ["arrays_strings", "hashing_freq", "sorting_topic", "twopointers_topic", "sliding_window", "prefix_sum", "kadane",
          "binary_search", "cyclic_sort", "bits_topic", "matrix_topic", "linked_list", "stacks", "queues", "backtracking",
-         "divide_conquer", "binary_tree", "heaps", "intervals", "design", "graphs1", "graphs2", "dp1", "knapsack", "lis",
-         "stringdp", "griddp", "mathgeo", "strmatch"]
+         "divide_conquer", "binary_tree", "tries", "heaps", "intervals", "greedy", "design", "graphs1", "graphs2", "graphs3",
+         "dp1", "knapsack", "statemachine", "lis", "stringdp", "griddp", "advdp", "advds", "mathgeo", "strmatch", "advalgo"]
 
 # Every chapter, for the landing page (number, module, name, problem count).
-CHAPTERS = [
-    ("Arrays, hashing and windows", [("01", "Arrays and Strings Basics", 23), ("02", "Hashing and Frequency Counting", 22), ("03", "Sorting", 12),
-                                     ("04", "Two Pointers", 23), ("05", "Sliding Window", 22)]),
-    ("Sums, searching and lists", [("06", "Prefix Sum", 14), ("07", "Kadane's Algorithm", 9), ("08", "Binary Search", 24), ("09", "Cyclic Sort", 5),
-                                   ("10", "Bit Manipulation", 10), ("11", "Matrix", 8), ("12", "Linked List", 26)]),
-    ("Stacks, queues and recursion", [("13", "Stacks", 40), ("14", "Queues", 16), ("15", "Backtracking", 19), ("16", "Divide and Conquer", 6)]),
-    ("Trees, heaps and intervals", [("17", "Binary Tree", 67), ("19", "Heaps and Priority Queues", 21), ("20", "Intervals", 15)]),
-    ("Design and graphs", [("22", "Data Structure Design", 18), ("23", "Graphs I: Traversal", 24), ("24", "Graphs II: Paths and Connectivity", 35)]),
-    ("Dynamic programming, math and strings", [("26", "DP Foundations and 1-D DP", 13), ("27", "Knapsack", 9), ("29", "Longest Increasing Subsequence", 6),
-                                               ("30", "String DP", 10), ("31", "Grid DP", 14), ("34", "Math and Geometry", 16), ("35", "String Matching", 6)]),
+CHAPTERS = [  # (number, name); counts come from the modules
+    ("Arrays, hashing and windows", [("01", "Arrays and Strings Basics"), ("02", "Hashing and Frequency Counting"), ("03", "Sorting"),
+                                     ("04", "Two Pointers"), ("05", "Sliding Window")]),
+    ("Sums, searching and lists", [("06", "Prefix Sum"), ("07", "Kadane's Algorithm"), ("08", "Binary Search"), ("09", "Cyclic Sort"),
+                                   ("10", "Bit Manipulation"), ("11", "Matrix"), ("12", "Linked List")]),
+    ("Stacks, queues and recursion", [("13", "Stacks"), ("14", "Queues"), ("15", "Backtracking"), ("16", "Divide and Conquer")]),
+    ("Trees, heaps, intervals and greedy", [("17", "Binary Tree"), ("18", "Tries"), ("19", "Heaps and Priority Queues"), ("20", "Intervals"),
+                                            ("21", "Greedy")]),
+    ("Design and graphs", [("22", "Data Structure Design"), ("23", "Graphs I: Traversal"), ("24", "Graphs II: Paths and Connectivity"),
+                           ("25", "Graphs III: Advanced")]),
+    ("Dynamic programming", [("26", "DP Foundations and 1-D DP"), ("27", "Knapsack"), ("28", "State Machine DP"), ("29", "Longest Increasing Subsequence"),
+                             ("30", "String DP"), ("31", "Grid DP"), ("32", "Advanced DP")]),
+    ("Math, strings and advanced structures", [("33", "Advanced Data Structures"), ("34", "Math and Geometry"), ("35", "String Matching"),
+                                               ("36", "Advanced Algorithms")]),
 ]
 
 # Site rule: no "revision", "revise", "interview prep", "studying". Reword what the notes say.
@@ -161,9 +165,12 @@ def problem_md(p, ch, sub_name, weight, index, prev_next):
 
 def hue_of(num):
     for gi, (_, chs) in enumerate(CHAPTERS):
-        if any(n == num for n, _, _ in chs):
+        if any(n == num for n, _ in chs):
             return HUES[gi]
     return "blue"
+
+
+GLOBAL_INDEX = {}  # LeetCode number -> page, across all chapters (first chapter wins)
 
 
 def chapter(mod):
@@ -174,7 +181,8 @@ def chapter(mod):
     byid = {p["id"]: p for p in mod.PROBLEMS}
     order = [(s["name"], pid) for s in T.get("subtopics", [{"name": "", "ids": [p["id"] for p in mod.PROBLEMS]}]) for pid in s["ids"]]
     us = {pid: slug(byid[pid]["title"]) for _, pid in order}  # URL slug = LeetCode-style title slug
-    index = {byid[pid]["lc"]: f"/notes/dsa/{ch['slug']}/{us[pid]}/" for _, pid in order if byid[pid].get("lc")}
+    index = dict(GLOBAL_INDEX)  # related links may point to any chapter; this chapter's own pages win
+    index.update({byid[pid]["lc"]: f"/notes/dsa/{ch['slug']}/{us[pid]}/" for _, pid in order if byid[pid].get("lc")})
     for w, (sname, pid) in enumerate(order, 1):
         prev = order[w - 2][1] if w > 1 else None
         nxt = order[w][1] if w < len(order) else None
@@ -195,24 +203,31 @@ def chapter(mod):
     return ch
 
 
-HUES = ["blue", "teal", "purple", "green", "amber", "coral"]  # one per chapter group, in order
+HUES = ["blue", "teal", "purple", "green", "amber", "coral", "blue"]  # one per chapter group, in order
 KIND_HUE = {"Brute force": "coral", "Better": "amber", "Optimal": "green", "Approach": "blue"}
 
 
 def main():
     import shutil
     shutil.rmtree(SITE / "content/notes/dsa", ignore_errors=True)
-    built = {}
-    for m in BUILD:
-        mod = importlib.import_module(m)
+    mods = [importlib.import_module(m) for m in BUILD]
+    for mod in mods:  # every problem's page, so related links can cross chapters
+        cs = slug(mod.TOPIC["name"])
+        for p in mod.PROBLEMS:
+            if p.get("lc"):
+                GLOBAL_INDEX.setdefault(p["lc"], f"/notes/dsa/{cs}/{slug(p['title'])}/")
+    built, counts = {}, {}
+    for mod in mods:
         built[mod.TOPIC["num"]] = chapter(mod)
+        counts[mod.TOPIC["num"]] = len(mod.PROBLEMS)
     parts = []
     for gi, (pname, chs) in enumerate(CHAPTERS):
         parts.append({"name": pname, "hue": HUES[gi], "chapters": [
-            {"num": n, "name": nm, "count": c, "slug": slug(nm), "built": n in built} for n, nm, c in chs]})
+            {"num": n, "name": nm, "count": counts.get(n, 0), "slug": slug(nm), "built": n in built} for n, nm in chs]})
     (SITE / "data/dsa.json").write_text(json.dumps({"parts": parts}, ensure_ascii=False, indent=1))
     home = {"title": "Data structures & algorithms", "layout": "dsa-home",
-            "description": "29 patterns and 533 problems, each worked three ways in Swift, with a traced example and the clue that points to the pattern."}
+            "description": f"{len(built)} patterns and {sum(counts.values())} problems, each worked up to three ways in Swift, "
+                           "with a traced example and the clue that points to the pattern."}
     (SITE / "content/notes/dsa/_index.md").write_text("---\n" + json.dumps(home, indent=1) + "\n---\n")
     print("exported", list(built))
 

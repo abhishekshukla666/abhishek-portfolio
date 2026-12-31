@@ -10,7 +10,7 @@
  "chapter": "Math and Geometry",
  "chapterNum": "34",
  "chapterSlug": "math-and-geometry",
- "hue": "coral",
+ "hue": "blue",
  "subtopic": "Number basics",
  "weight": 8,
  "technique": "Count factors of 5: n/5 + n/25 + n/125 + …",

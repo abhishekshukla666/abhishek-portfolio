@@ -10,7 +10,7 @@
  "chapter": "Math and Geometry",
  "chapterNum": "34",
  "chapterSlug": "math-and-geometry",
- "hue": "coral",
+ "hue": "blue",
  "subtopic": "Number basics",
  "weight": 5,
  "technique": "A common divisor exists iff a + b == b + a; its length is gcd(|a|, |b|)",
@@ -94,4 +94,4 @@ func gcdOfStrings(_ str1: String, _ str2: String) -> String {
 
 ## Pattern {#pattern}
 
-<div class="dsa-facts"><div class="tk hue-purple"><span class="num">Spot it</span><p>Common <b>repeating block</b> of two strings → a + b == b + a, then gcd of lengths.</p></div><div class="tk hue-amber"><span class="num">Edge cases</span><p>No common block → "" · identical strings → the string · one a repeat of the other.</p></div><div class="tk hue-blue"><span class="num">Related</span><p>#459 Repeated Substring Pattern · #914 X of a Kind in a Deck · #1979 GCD of Array</p></div><div class="tk hue-green"><span class="num">In one line</span><p>a + b == b + a ? prefix(gcd(|a|, |b|)) : "".</p></div></div>
+<div class="dsa-facts"><div class="tk hue-purple"><span class="num">Spot it</span><p>Common <b>repeating block</b> of two strings → a + b == b + a, then gcd of lengths.</p></div><div class="tk hue-amber"><span class="num">Edge cases</span><p>No common block → "" · identical strings → the string · one a repeat of the other.</p></div><div class="tk hue-blue"><span class="num">Related</span><p><a href="/notes/dsa/string-matching/repeated-substring-pattern/">#459 Repeated Substring Pattern</a> · #914 X of a Kind in a Deck · #1979 GCD of Array</p></div><div class="tk hue-green"><span class="num">In one line</span><p>a + b == b + a ? prefix(gcd(|a|, |b|)) : "".</p></div></div>

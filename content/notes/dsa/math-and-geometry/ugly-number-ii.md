@@ -11,7 +11,7 @@
  "chapter": "Math and Geometry",
  "chapterNum": "34",
  "chapterSlug": "math-and-geometry",
- "hue": "coral",
+ "hue": "blue",
  "subtopic": "Number properties",
  "weight": 10,
  "technique": "Next ugly = min(u[i2]·2, u[i3]·3, u[i5]·5)",
@@ -124,4 +124,4 @@ func nthUglyNumber(_ n: Int) -> Int {
 
 ## Pattern {#pattern}
 
-<div class="dsa-facts"><div class="tk hue-purple"><span class="num">Spot it</span><p>Generate numbers <b>closed under multiplying by a few factors</b> in order → one pointer per factor.</p></div><div class="tk hue-amber"><span class="num">Edge cases</span><p>n = 1 → 1 · duplicate products (advance all matching pointers).</p></div><div class="tk hue-blue"><span class="num">Related</span><p><a href="/notes/dsa/math-and-geometry/ugly-number/">#263 Ugly Number</a> · #313 Super Ugly Number · #23 Merge k Sorted Lists</p></div><div class="tk hue-green"><span class="num">In one line</span><p>next = min(u[i2]·2, u[i3]·3, u[i5]·5); bump all that match.</p></div></div>
+<div class="dsa-facts"><div class="tk hue-purple"><span class="num">Spot it</span><p>Generate numbers <b>closed under multiplying by a few factors</b> in order → one pointer per factor.</p></div><div class="tk hue-amber"><span class="num">Edge cases</span><p>n = 1 → 1 · duplicate products (advance all matching pointers).</p></div><div class="tk hue-blue"><span class="num">Related</span><p><a href="/notes/dsa/math-and-geometry/ugly-number/">#263 Ugly Number</a> · #313 Super Ugly Number · <a href="/notes/dsa/heaps-and-priority-queues/merge-k-sorted-lists/">#23 Merge k Sorted Lists</a></p></div><div class="tk hue-green"><span class="num">In one line</span><p>next = min(u[i2]·2, u[i3]·3, u[i5]·5); bump all that match.</p></div></div>

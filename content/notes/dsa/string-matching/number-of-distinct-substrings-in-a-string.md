@@ -10,7 +10,7 @@
  "chapter": "String Matching",
  "chapterNum": "35",
  "chapterSlug": "string-matching",
- "hue": "coral",
+ "hue": "blue",
  "subtopic": "",
  "weight": 3,
  "technique": "Insert every suffix into a trie; each new node is a new substring",
@@ -136,4 +136,4 @@ func countDistinct(_ s: String) -> Int {
 
 ## Pattern {#pattern}
 
-<div class="dsa-facts"><div class="tk hue-purple"><span class="num">Spot it</span><p>Count or compare <b>all substrings</b> → suffix trie (prefixes of suffixes) or rolling hashes per length.</p></div><div class="tk hue-amber"><span class="num">Edge cases</span><p>All same letter → n · all distinct → n(n + 1)/2 · n = 1.</p></div><div class="tk hue-blue"><span class="num">Related</span><p><a href="/notes/dsa/string-matching/longest-duplicate-substring/">#1044 Longest Duplicate Substring</a> · #208 Implement Trie · #2261 K Divisible Elements Subarrays</p></div><div class="tk hue-green"><span class="num">In one line</span><p>insert every suffix into a trie; answer = new nodes.</p></div></div>
+<div class="dsa-facts"><div class="tk hue-purple"><span class="num">Spot it</span><p>Count or compare <b>all substrings</b> → suffix trie (prefixes of suffixes) or rolling hashes per length.</p></div><div class="tk hue-amber"><span class="num">Edge cases</span><p>All same letter → n · all distinct → n(n + 1)/2 · n = 1.</p></div><div class="tk hue-blue"><span class="num">Related</span><p><a href="/notes/dsa/string-matching/longest-duplicate-substring/">#1044 Longest Duplicate Substring</a> · <a href="/notes/dsa/tries/implement-trie-prefix-tree/">#208 Implement Trie</a> · #2261 K Divisible Elements Subarrays</p></div><div class="tk hue-green"><span class="num">In one line</span><p>insert every suffix into a trie; answer = new nodes.</p></div></div>

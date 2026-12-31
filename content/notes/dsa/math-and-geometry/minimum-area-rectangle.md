@@ -10,7 +10,7 @@
  "chapter": "Math and Geometry",
  "chapterNum": "34",
  "chapterSlug": "math-and-geometry",
- "hue": "coral",
+ "hue": "blue",
  "subtopic": "Geometry",
  "weight": 14,
  "technique": "Two points as a diagonal + set lookup of the other two corners",

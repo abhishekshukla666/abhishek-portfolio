@@ -10,7 +10,7 @@
  "chapter": "Math and Geometry",
  "chapterNum": "34",
  "chapterSlug": "math-and-geometry",
- "hue": "coral",
+ "hue": "blue",
  "subtopic": "Number properties",
  "weight": 9,
  "technique": "Divide out 2, 3 and 5; ugly iff 1 remains",

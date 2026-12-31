@@ -10,7 +10,7 @@
  "chapter": "Math and Geometry",
  "chapterNum": "34",
  "chapterSlug": "math-and-geometry",
- "hue": "coral",
+ "hue": "blue",
  "subtopic": "Number basics",
  "weight": 6,
  "technique": "Check for overflow before r · 10 + d",
@@ -96,4 +96,4 @@ func reverse(_ x: Int) -> Int {
 
 ## Pattern {#pattern}
 
-<div class="dsa-facts"><div class="tk hue-purple"><span class="num">Spot it</span><p>Building a number digit by digit under a <b>fixed-width limit</b> → test r against max / 10 before multiplying.</p></div><div class="tk hue-amber"><span class="num">Edge cases</span><p>Trailing zeros vanish · Int32.min → 0 · single digit.</p></div><div class="tk hue-blue"><span class="num">Related</span><p><a href="/notes/dsa/math-and-geometry/palindrome-number/">#9 Palindrome Number</a> · #8 String to Integer (atoi) · #190 Reverse Bits</p></div><div class="tk hue-green"><span class="num">In one line</span><p>d = x % 10; overflow if r &gt; max/10 or (== and d &gt; 7); r = r·10 + d.</p></div></div>
+<div class="dsa-facts"><div class="tk hue-purple"><span class="num">Spot it</span><p>Building a number digit by digit under a <b>fixed-width limit</b> → test r against max / 10 before multiplying.</p></div><div class="tk hue-amber"><span class="num">Edge cases</span><p>Trailing zeros vanish · Int32.min → 0 · single digit.</p></div><div class="tk hue-blue"><span class="num">Related</span><p><a href="/notes/dsa/math-and-geometry/palindrome-number/">#9 Palindrome Number</a> · #8 String to Integer (atoi) · <a href="/notes/dsa/bit-manipulation/reverse-bits/">#190 Reverse Bits</a></p></div><div class="tk hue-green"><span class="num">In one line</span><p>d = x % 10; overflow if r &gt; max/10 or (== and d &gt; 7); r = r·10 + d.</p></div></div>

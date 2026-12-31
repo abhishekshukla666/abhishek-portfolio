@@ -11,7 +11,7 @@
  "chapter": "String Matching",
  "chapterNum": "35",
  "chapterSlug": "string-matching",
- "hue": "coral",
+ "hue": "blue",
  "subtopic": "",
  "weight": 6,
  "technique": "Binary search the length; Rabin–Karp finds a repeat of that length",

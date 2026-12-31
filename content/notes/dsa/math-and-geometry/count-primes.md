@@ -9,7 +9,7 @@
  "chapter": "Math and Geometry",
  "chapterNum": "34",
  "chapterSlug": "math-and-geometry",
- "hue": "coral",
+ "hue": "blue",
  "subtopic": "Number properties",
  "weight": 11,
  "technique": "Cross out multiples of each prime, starting at p²",
