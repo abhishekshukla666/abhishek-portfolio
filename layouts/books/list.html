@@ -27,12 +27,19 @@
 <section class="wrap bk-list" data-books>
   <h2 class="t-h2">The shelf</h2>
   <div class="bk-filters" hidden>
-    <div class="chips" role="group" aria-label="Category">
+    <div class="chips" role="group" aria-label="All books">
       <button class="chip on" type="button" data-cat="" aria-pressed="true">All <span class="n">{{ len $books }}</span></button>
-      {{- range hugo.Data.book_categories }}{{ with where $books "category" .slug }}
-      <button class="chip" type="button" data-cat="{{ (index . 0).category }}" aria-pressed="false">{{ (index (where hugo.Data.book_categories "slug" (index . 0).category) 0).name }} <span class="n">{{ len . }}</span></button>
-      {{- end }}{{ end }}
     </div>
+    {{- range hugo.Data.book_shelves }}
+    <div class="bk-row">
+      <span id="row-{{ .slug }}">{{ .name }}</span>
+      <div class="chips" role="group" aria-labelledby="row-{{ .slug }}">
+        {{- range where hugo.Data.book_categories "shelf" .slug }}{{ $c := . }}{{ with where $books "category" .slug }}
+        <button class="chip" type="button" data-cat="{{ $c.slug }}" aria-pressed="false">{{ $c.name }} <span class="n">{{ len . }}</span></button>
+        {{- end }}{{ end }}
+      </div>
+    </div>
+    {{- end }}
     {{- range hugo.Data.book_categories }}
     {{- $topics := slice }}{{ range where $books "category" .slug }}{{ $topics = $topics | append .topic }}{{ end }}{{ $topics = uniq $topics }}
     {{- if gt (len $topics) 1 }}
@@ -45,18 +52,27 @@
     {{- end }}{{ end }}
     <p class="sr" role="status" data-count></p>
   </div>
-  <ul class="bk-grid">
-    {{- range $books }}
-    {{- $b := . }}
-    <li data-cat="{{ .category }}" data-topic="{{ .topic }}">
-      {{- with index $pages .slug }}
-      <a href="{{ .RelPermalink }}">{{ partial "books/cover.html" (dict "book" $b) }}<h3>{{ $b.title }}</h3><span class="by">{{ $b.author }}</span><span class="st ready">{{ partial "books/minutes.html" (index (split .RawContent "\n## Sources") 0) }} min read</span></a>
-      {{- else }}
-      <div>{{ partial "books/cover.html" (dict "book" $b) }}<h3>{{ $b.title }}</h3><span class="by">{{ $b.author }}</span><span class="st">Coming</span></div>
+  {{- range $shelf := hugo.Data.book_shelves }}
+  {{- $cats := slice }}{{ range where hugo.Data.book_categories "shelf" .slug }}{{ $cats = $cats | append .slug }}{{ end }}
+  {{- with where $books "category" "in" $cats }}
+  <div class="bk-set" data-set>
+    <h3>{{ $shelf.name }}</h3>
+    <p>{{ $shelf.text }}</p>
+    <ul class="bk-grid{{ if where . "step" "gt" 0 }} steps{{ end }}">
+      {{- range . }}
+      {{- $b := . }}
+      <li data-cat="{{ .category }}" data-topic="{{ .topic }}">
+        {{- with index $pages .slug }}
+        <a href="{{ .RelPermalink }}">{{ partial "books/cover.html" (dict "book" $b) }}{{ with $b.step }}<span class="step">Step {{ . }}</span>{{ end }}<h4>{{ $b.title }}</h4><span class="by">{{ $b.author }}</span><span class="st ready">{{ partial "books/minutes.html" (index (split .RawContent "\n## Sources") 0) }} min read</span></a>
+        {{- else }}
+        <div>{{ partial "books/cover.html" (dict "book" $b) }}{{ with $b.step }}<span class="step">Step {{ . }}</span>{{ end }}<h4>{{ $b.title }}</h4><span class="by">{{ $b.author }}</span><span class="st">Coming</span></div>
+        {{- end }}
+      </li>
       {{- end }}
-    </li>
-    {{- end }}
-  </ul>
+    </ul>
+  </div>
+  {{- end }}
+  {{- end }}
 </section>
 
 {{- with $latest }}

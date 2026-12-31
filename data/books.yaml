@@ -2,6 +2,12 @@
 # To publish a digest, add content/books/<slug>.md (copy archetypes/books.md). Until that file exists the book shows as "Coming".
 # To add a new book, add an entry here and a drawing at assets/books/<slug>.svg that uses currentColor.
 # category: a slug from data/book_categories.yaml. topic: any short label. bg and fg: the cover's two colours.
+# step (optional): the book's place in its shelf's reading order. List those books in that order.
+- { slug: python-crash-course, title: "Python Crash Course", author: "Eric Matthes", year: 2023, category: programming, topic: Python, step: 1, bg: "#1D4E89", fg: "#FFD75E" }
+- { slug: hands-on-large-language-models, title: "Hands-On Large Language Models", author: "Jay Alammar and Maarten Grootendorst", year: 2024, category: ai-engineering, topic: "How models work", step: 2, bg: "#F6C9A8", fg: "#4A1D3F" }
+- { slug: ai-engineering, title: "AI Engineering", author: "Chip Huyen", year: 2025, category: ai-engineering, topic: "Building products", step: 3, bg: "#0B3B36", fg: "#8FF0C4" }
+- { slug: llm-engineers-handbook, title: "LLM Engineer’s Handbook", author: "Paul Iusztin and Maxime Labonne", year: 2024, category: ai-engineering, topic: "Building products", step: 4, bg: "#D5DDF7", fg: "#1E2466" }
+- { slug: build-a-large-language-model-from-scratch, title: "Build a Large Language Model (From Scratch)", author: "Sebastian Raschka", year: 2024, category: ai-engineering, topic: "How models work", step: 5, bg: "#4B1648", fg: "#FFB3C7" }
 - { slug: atomic-habits, title: "Atomic Habits", author: "James Clear", year: 2018, category: self-improvement, topic: Habits, bg: "#F8B90C", fg: "#2A1130" }
 - { slug: the-7-habits-of-highly-effective-people, title: "The 7 Habits of Highly Effective People", author: "Stephen R. Covey", year: 1989, category: self-improvement, topic: Habits, bg: "#8E1F2F", fg: "#FFD9C7" }
 - { slug: the-power-of-habit, title: "The Power of Habit", author: "Charles Duhigg", year: 2012, category: self-improvement, topic: Habits, bg: "#E8662E", fg: "#2B0F05" }

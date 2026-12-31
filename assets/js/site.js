@@ -192,6 +192,7 @@ if (shelf) {
   const cats = [...shelf.querySelectorAll('button[data-cat]')];
   const rows = [...shelf.querySelectorAll('[data-topics]')];
   const books = [...shelf.querySelectorAll('.bk-grid li')];
+  const sets = [...shelf.querySelectorAll('[data-set]')];
   const count = shelf.querySelector('[data-count]');
   const show = (cat, topic) => {
     press(cats, cats.find((b) => b.dataset.cat === cat));
@@ -205,6 +206,7 @@ if (shelf) {
       li.hidden = !((!cat || li.dataset.cat === cat) && (!topic || li.dataset.topic === topic));
       if (!li.hidden) n += 1;
     });
+    sets.forEach((s) => { s.hidden = !s.querySelector('li:not([hidden])'); });
     count.textContent = `${n} ${n === 1 ? 'book' : 'books'}`;
   };
   const fromAddress = () => {
