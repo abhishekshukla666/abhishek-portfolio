@@ -10,7 +10,7 @@
  "chapter": "String Matching",
  "chapterNum": "35",
  "chapterSlug": "string-matching",
- "hue": "coral",
+ "hue": "blue",
  "subtopic": "",
  "weight": 5,
  "technique": "Answer = s[..< lps[n − 1]]",
@@ -116,4 +116,4 @@ func longestPrefix(_ s: String) -> String {
 
 ## Pattern {#pattern}
 
-<div class="dsa-facts"><div class="tk hue-purple"><span class="num">Spot it</span><p>Longest string that is <b>both prefix and suffix</b> → the last value of the prefix function.</p></div><div class="tk hue-amber"><span class="num">Edge cases</span><p>No border → "" · all same letter → n − 1 letters · single character → "".</p></div><div class="tk hue-blue"><span class="num">Related</span><p><a href="/notes/dsa/string-matching/repeated-substring-pattern/">#459 Repeated Substring Pattern</a> · <a href="/notes/dsa/string-matching/shortest-palindrome/">#214 Shortest Palindrome</a> · #28 Find the Index of the First Occurrence</p></div><div class="tk hue-green"><span class="num">In one line</span><p>s[..&lt; prefixFunction(s).last].</p></div></div>
+<div class="dsa-facts"><div class="tk hue-purple"><span class="num">Spot it</span><p>Longest string that is <b>both prefix and suffix</b> → the last value of the prefix function.</p></div><div class="tk hue-amber"><span class="num">Edge cases</span><p>No border → "" · all same letter → n − 1 letters · single character → "".</p></div><div class="tk hue-blue"><span class="num">Related</span><p><a href="/notes/dsa/string-matching/repeated-substring-pattern/">#459 Repeated Substring Pattern</a> · <a href="/notes/dsa/string-matching/shortest-palindrome/">#214 Shortest Palindrome</a> · <a href="/notes/dsa/arrays-and-strings-basics/find-the-index-of-the-first-occurrence-in-a-string/">#28 Find the Index of the First Occurrence</a></p></div><div class="tk hue-green"><span class="num">In one line</span><p>s[..&lt; prefixFunction(s).last].</p></div></div>

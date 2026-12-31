@@ -10,7 +10,7 @@
  "chapter": "Math and Geometry",
  "chapterNum": "34",
  "chapterSlug": "math-and-geometry",
- "hue": "coral",
+ "hue": "blue",
  "subtopic": "Geometry",
  "weight": 13,
  "technique": "Six squared distances: four equal sides, two equal diagonals = 2 · side",

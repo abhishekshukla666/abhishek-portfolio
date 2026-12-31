@@ -10,7 +10,7 @@
  "chapter": "String Matching",
  "chapterNum": "35",
  "chapterSlug": "string-matching",
- "hue": "coral",
+ "hue": "blue",
  "subtopic": "",
  "weight": 2,
  "technique": "Only ⌈|b| / |a|⌉ or one more copy can work",
@@ -100,4 +100,4 @@ func repeatedStringMatch(_ a: String, _ b: String) -> Int {
 
 ## Pattern {#pattern}
 
-<div class="dsa-facts"><div class="tk hue-purple"><span class="num">Spot it</span><p>Search inside a <b>repeated</b> text → bound the copies, or run KMP over index % |a|.</p></div><div class="tk hue-amber"><span class="num">Edge cases</span><p>b shorter than a · b needs a letter a lacks → −1 · a == b → 1.</p></div><div class="tk hue-blue"><span class="num">Related</span><p><a href="/notes/dsa/string-matching/repeated-substring-pattern/">#459 Repeated Substring Pattern</a> · #28 Find the Index of the First Occurrence · #796 Rotate String</p></div><div class="tk hue-green"><span class="num">In one line</span><p>check ⌈|b|/|a|⌉ and +1; or KMP over a[i % n] for i &lt; n + |b|.</p></div></div>
+<div class="dsa-facts"><div class="tk hue-purple"><span class="num">Spot it</span><p>Search inside a <b>repeated</b> text → bound the copies, or run KMP over index % |a|.</p></div><div class="tk hue-amber"><span class="num">Edge cases</span><p>b shorter than a · b needs a letter a lacks → −1 · a == b → 1.</p></div><div class="tk hue-blue"><span class="num">Related</span><p><a href="/notes/dsa/string-matching/repeated-substring-pattern/">#459 Repeated Substring Pattern</a> · <a href="/notes/dsa/arrays-and-strings-basics/find-the-index-of-the-first-occurrence-in-a-string/">#28 Find the Index of the First Occurrence</a> · <a href="/notes/dsa/arrays-and-strings-basics/rotate-string/">#796 Rotate String</a></p></div><div class="tk hue-green"><span class="num">In one line</span><p>check ⌈|b|/|a|⌉ and +1; or KMP over a[i % n] for i &lt; n + |b|.</p></div></div>

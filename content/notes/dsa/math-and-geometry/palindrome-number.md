@@ -10,7 +10,7 @@
  "chapter": "Math and Geometry",
  "chapterNum": "34",
  "chapterSlug": "math-and-geometry",
- "hue": "coral",
+ "hue": "blue",
  "subtopic": "Number basics",
  "weight": 1,
  "technique": "Reverse only the second half of the digits",
@@ -106,4 +106,4 @@ func isPalindrome(_ x: Int) -> Bool {
 
 ## Pattern {#pattern}
 
-<div class="dsa-facts"><div class="tk hue-purple"><span class="num">Spot it</span><p>Digit-symmetry checks <b>without strings</b> → % 10 and / 10, reversing only half.</p></div><div class="tk hue-amber"><span class="num">Edge cases</span><p>0 → true · trailing zero → false · negatives → false.</p></div><div class="tk hue-blue"><span class="num">Related</span><p><a href="/notes/dsa/math-and-geometry/reverse-integer/">#7 Reverse Integer</a> · #125 Valid Palindrome · #234 Palindrome Linked List</p></div><div class="tk hue-green"><span class="num">In one line</span><p>while x &gt; r: r = r·10 + x%10, x /= 10; x == r || x == r/10.</p></div></div>
+<div class="dsa-facts"><div class="tk hue-purple"><span class="num">Spot it</span><p>Digit-symmetry checks <b>without strings</b> → % 10 and / 10, reversing only half.</p></div><div class="tk hue-amber"><span class="num">Edge cases</span><p>0 → true · trailing zero → false · negatives → false.</p></div><div class="tk hue-blue"><span class="num">Related</span><p><a href="/notes/dsa/math-and-geometry/reverse-integer/">#7 Reverse Integer</a> · <a href="/notes/dsa/two-pointers/valid-palindrome/">#125 Valid Palindrome</a> · <a href="/notes/dsa/linked-list/palindrome-linked-list/">#234 Palindrome Linked List</a></p></div><div class="tk hue-green"><span class="num">In one line</span><p>while x &gt; r: r = r·10 + x%10, x /= 10; x == r || x == r/10.</p></div></div>

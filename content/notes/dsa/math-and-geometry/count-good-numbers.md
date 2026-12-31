@@ -10,7 +10,7 @@
  "chapter": "Math and Geometry",
  "chapterNum": "34",
  "chapterSlug": "math-and-geometry",
- "hue": "coral",
+ "hue": "blue",
  "subtopic": "Number properties",
  "weight": 12,
  "technique": "5^(even slots) · 4^(odd slots) mod 10⁹ + 7",
@@ -97,4 +97,4 @@ func countGoodNumbers(_ n: Int) -> Int {
 
 ## Pattern {#pattern}
 
-<div class="dsa-facts"><div class="tk hue-purple"><span class="num">Spot it</span><p>Counting with <b>independent positions</b> and huge n → product of choices via modular fast power.</p></div><div class="tk hue-amber"><span class="num">Edge cases</span><p>n = 1 → 5 · odd n has one extra even slot · reduce mod after every multiply.</p></div><div class="tk hue-blue"><span class="num">Related</span><p>#50 Pow(x, n) · #372 Super Pow · #1012 Numbers With Repeated Digits</p></div><div class="tk hue-green"><span class="num">In one line</span><p>5^⌈n/2⌉ · 4^⌊n/2⌋ with square-and-multiply.</p></div></div>
+<div class="dsa-facts"><div class="tk hue-purple"><span class="num">Spot it</span><p>Counting with <b>independent positions</b> and huge n → product of choices via modular fast power.</p></div><div class="tk hue-amber"><span class="num">Edge cases</span><p>n = 1 → 5 · odd n has one extra even slot · reduce mod after every multiply.</p></div><div class="tk hue-blue"><span class="num">Related</span><p><a href="/notes/dsa/backtracking/pow-x-n/">#50 Pow(x, n)</a> · #372 Super Pow · #1012 Numbers With Repeated Digits</p></div><div class="tk hue-green"><span class="num">In one line</span><p>5^⌈n/2⌉ · 4^⌊n/2⌋ with square-and-multiply.</p></div></div>

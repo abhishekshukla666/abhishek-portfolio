@@ -11,7 +11,7 @@
  "chapter": "Math and Geometry",
  "chapterNum": "34",
  "chapterSlug": "math-and-geometry",
- "hue": "coral",
+ "hue": "blue",
  "subtopic": "Geometry",
  "weight": 16,
  "technique": "Fix an anchor; count reduced slopes (dx, dy) / gcd",

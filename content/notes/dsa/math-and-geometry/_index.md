@@ -3,7 +3,7 @@
  "title": "Math and Geometry",
  "layout": "dsa-chapter",
  "chapterNum": "34",
- "hue": "coral",
+ "hue": "blue",
  "lead": "Math problems reward knowing a few tools well: <b>digit peeling</b> with % 10 and / 10, <b>carries</b> on digit arrays, <b>gcd</b> (Euclid), <b>prime factors</b> and the sieve, and <b>fast power</b> under a modulus. Geometry problems on integer points stay exact by using <b>squared distances</b>, cross products and gcd-reduced directions instead of square roots and floating slopes. <code>Heap&lt;T&gt;</code> is the struct from chapter 19.",
  "subtopics": [
   {

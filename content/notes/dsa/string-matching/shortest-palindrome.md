@@ -11,7 +11,7 @@
  "chapter": "String Matching",
  "chapterNum": "35",
  "chapterSlug": "string-matching",
- "hue": "coral",
+ "hue": "blue",
  "subtopic": "",
  "weight": 4,
  "technique": "Longest palindromic prefix = lps of s + \"#\" + reverse(s)",
@@ -124,4 +124,4 @@ func shortestPalindrome(_ s: String) -> String {
 
 ## Pattern {#pattern}
 
-<div class="dsa-facts"><div class="tk hue-purple"><span class="num">Spot it</span><p>Longest <b>palindromic prefix</b> → border of s + "#" + reverse(s).</p></div><div class="tk hue-amber"><span class="num">Edge cases</span><p>Empty → "" · already a palindrome → s · no repeated letters → reverse(s[1…]) + s.</p></div><div class="tk hue-blue"><span class="num">Related</span><p>#5 Longest Palindromic Substring · <a href="/notes/dsa/string-matching/longest-happy-prefix/">#1392 Longest Happy Prefix</a> · #336 Palindrome Pairs</p></div><div class="tk hue-green"><span class="num">In one line</span><p>k = lps(s + # + rev s).last; return rev(s[k…]) + s.</p></div></div>
+<div class="dsa-facts"><div class="tk hue-purple"><span class="num">Spot it</span><p>Longest <b>palindromic prefix</b> → border of s + "#" + reverse(s).</p></div><div class="tk hue-amber"><span class="num">Edge cases</span><p>Empty → "" · already a palindrome → s · no repeated letters → reverse(s[1…]) + s.</p></div><div class="tk hue-blue"><span class="num">Related</span><p><a href="/notes/dsa/two-pointers/longest-palindromic-substring/">#5 Longest Palindromic Substring</a> · <a href="/notes/dsa/string-matching/longest-happy-prefix/">#1392 Longest Happy Prefix</a> · <a href="/notes/dsa/tries/palindrome-pairs/">#336 Palindrome Pairs</a></p></div><div class="tk hue-green"><span class="num">In one line</span><p>k = lps(s + # + rev s).last; return rev(s[k…]) + s.</p></div></div>
