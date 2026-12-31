@@ -21,7 +21,7 @@
         <a class="bk-back" href="{{ "books/" | relURL }}">All books</a>
         <h1>{{ .Title }}</h1>
         <p class="bk-by">{{ $b.author }}, {{ $b.year }}</p>
-        <p class="bk-lead">{{ .Params.summary }}</p>
+        <p class="bk-lead">{{ .RawSummary }}</p>
         <div class="bk-seg" role="group" aria-label="How much to read" hidden>
           <button type="button" data-read="full" aria-pressed="true">Full digest, {{ partial "books/minutes.html" (index (split .RawContent "\n## Sources") 0) }} min</button>
           <button type="button" data-read="quick" aria-pressed="false">Cheat sheet, {{ $quick }} min</button>

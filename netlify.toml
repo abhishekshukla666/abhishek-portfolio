@@ -1,0 +1,11 @@
+# Netlify builds the deploy previews for pull requests.
+# The live site is built and deployed by .github/workflows/hugo.yaml.
+
+[build]
+  command = "hugo --gc --minify --baseURL \"$DEPLOY_PRIME_URL\""
+  publish = "public"
+
+[build.environment]
+  HUGO_VERSION = "0.172.1"
+  HUGO_ENVIRONMENT = "production"
+  TZ = "Asia/Kolkata"

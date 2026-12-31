@@ -7,7 +7,7 @@
       <div class="stack g12">
         <span class="status"><span class="dot{{ if eq .Params.status "live" }} live{{ end }}"></span>{{ .Params.statusLabel }}</span>
         <h1 class="t-h1">{{ .Title }}</h1>
-        <p class="t-lead">{{ .Params.summary }}</p>
+        <p class="t-lead">{{ .RawSummary }}</p>
         <div class="badges">
           {{- range .Params.platforms }}<span class="badge">{{ . }}</span>{{ end }}
           {{- with .Params.languages }}<span class="badge">{{ . }}</span>{{ end }}

@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{- $title := cond .IsHome (printf "%s — %s" site.Title $p.role) (printf "%s · %s" .Title site.Title) }}
 <title>{{ $title }}</title>
-{{- $desc := or .Description .Params.summary site.Params.description }}
-{{- if and .IsPage (not .Description) (not .Params.summary) }}{{ $desc = .Summary | plainify | strings.TrimSpace | truncate 160 }}{{ end }}
+{{- $desc := or .Description site.Params.description }}
+{{- if and .IsPage (not .Description) }}{{ with .RawSummary }}{{ $desc = . | plainify | strings.TrimSpace }}{{ else }}{{ $desc = .Summary | plainify | strings.TrimSpace | truncate 160 }}{{ end }}{{ end }}
 <meta name="description" content="{{ $desc }}">
 <link rel="canonical" href="{{ .Permalink }}">
 <meta property="og:title" content="{{ cond .IsHome site.Title .Title }}">
