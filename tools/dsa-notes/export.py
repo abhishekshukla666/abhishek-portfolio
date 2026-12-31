@@ -195,6 +195,12 @@ def chapter(mod):
                     f'<div class="dsa-pat-grid"><div><span class="t-label">Spot it</span><p>{clean(s["spot"])}</p></div>'
                     f'<div><span class="t-label">Core move</span><p>{clean(s["move"])}</p></div></div>\n\n'
                     f'```swift {{title="Template"}}\n{s["template"]}\n```\n{{{{< /pattern >}}}}\n')
+    if not T.get("subtopics"):      # LIS, Grid DP, String Matching: one "at a glance" block listing every problem
+        c, name = T.get("cheat"), T.get("cheat_title") or T["name"]
+        inner = (table(c["headers"], c["rows"], cls="cmp") + "\n" + (f'<p class="dsa-note">{clean(c["note"])}</p>\n' if c.get("note") else "")) if c else ""
+        body.append(f'{{{{< pattern n="1" name={yq(sentence(name))} id="{slug(name)}" ids="{",".join(us[pid] for _, pid in order)}" >}}}}\n'
+                    f'{inner}{{{{< /pattern >}}}}\n')
+        T = dict(T, subtopics=[{"name": name, "ids": [pid for _, pid in order]}])
     fm = {"title": T["name"], "layout": "dsa-chapter", "chapterNum": T["num"], "hue": ch["hue"], "lead": clean(T["lead"]),
           "subtopics": [dict(name=sentence(s["name"]), id=slug(s["name"]), count=len(s["ids"])) for s in T.get("subtopics", [])],
           "count": len(order), "description": re.sub(r"<[^>]+>", "", html.unescape(clean(T["lead"])))[:155],
