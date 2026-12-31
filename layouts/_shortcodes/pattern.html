@@ -1,0 +1,15 @@
+{{- /* A chapter sub-topic: how to spot it, the core move, a Swift template, then its problems. */ -}}
+{{- $ids := split (.Get "ids") "," }}
+<section class="dsa-sub" id="{{ .Get "id" }}">
+  <div class="row between g16 dsa-sub-head">
+    <h2 class="t-h2"><span class="dsa-sub-n">{{ .Get "n" }}</span>{{ .Get "name" }}</h2>
+    <span class="t-mono">{{ len $ids }} {{ cond (eq (len $ids) 1) "problem" "problems" }}</span>
+  </div>
+  <div class="card dsa-pat hue-purple">{{ .InnerDeindent | .Page.RenderString (dict "display" "block") }}</div>
+  <ul class="list dsa-plist">
+    {{- range $ids }}{{ with site.GetPage (path.Join $.Page.Path .) }}
+    <li class="li"><a class="ttl" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <span class="meta">{{ with .Params.lc }}LC {{ . }} · {{ end }}<span class="dsa-diff d-{{ lower .Params.difficulty }}">{{ .Params.difficulty }}</span> · {{ .Params.best.time }}</span></li>
+    {{- end }}{{ end }}
+  </ul>
+</section>

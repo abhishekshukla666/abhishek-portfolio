@@ -16,6 +16,7 @@
         {{- if $points }}<a class="chip" href="#takeaways">Key takeaways <span class="n">{{ $points }}</span></a>{{ end }}
         {{- if $qcount }}<a class="chip" href="#questions">Questions <span class="n">{{ $qcount }}</span></a>{{ end }}
         {{- if $pages }}<a class="chip" href="#articles">Articles <span class="n">{{ len $pages }}</span></a>{{ end }}
+        {{- with $topic.dsaChapter }}{{ with site.GetPage (printf "/notes/dsa/%s" .) }}<a class="chip" href="{{ .RelPermalink }}">Pattern notes: {{ .Title }} <span class="n">{{ len .Pages }}</span></a>{{ end }}{{ end }}
       </nav>
     </header>
 

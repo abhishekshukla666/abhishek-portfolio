@@ -1,0 +1,56 @@
+{{- /* /notes/dsa/ — every pattern chapter, grouped, with a problem finder. */ -}}
+{{- define "main" }}
+{{- $total := 0 }}{{ $chs := 0 }}
+{{- range hugo.Data.dsa.parts }}{{ range .chapters }}{{ $total = add $total .count }}{{ $chs = add $chs 1 }}{{ end }}{{ end }}
+<div class="wrap">
+  <header class="page-head stack g16" style="padding-bottom:40px">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ "notes/" | relURL }}">Notes</a></nav>
+    <span class="t-label">{{ $chs }} patterns · {{ $total }} problems · Swift</span>
+    <h1 class="t-h1">{{ .Title }}</h1>
+    <p class="t-lead">Each problem worked three ways, from the obvious idea to the best one, with a traced example, a side-by-side comparison and the clue in the question that points to the pattern.</p>
+    <label class="dsa-find">
+      <span class="sr">Find a problem</span>
+      {{ partial "site/icon.html" (dict "name" "search" "size" 18) }}
+      <input type="search" placeholder="Find a problem by name or LeetCode number" data-dsa-find>
+    </label>
+    <ul class="list dsa-results" data-dsa-results hidden></ul>
+  </header>
+
+  {{- range $i, $part := hugo.Data.dsa.parts }}
+  <section class="dsa-part hue-{{ .hue }}">
+    <div class="section-head" style="margin-bottom:20px"><h2 class="t-h3 row g12"><span class="dsa-swatch"></span>{{ .name }}</h2></div>
+    <div class="grid-3">
+      {{- range .chapters }}
+      {{- $url := printf "notes/dsa/%s/" .slug | relURL }}
+      <a class="card dsa-ch{{ if not .built }} soon{{ end }}" href="{{ if .built }}{{ $url }}{{ else }}#{{ end }}">
+        <span class="dsa-ch-n">{{ .num }}</span>
+        <span class="stack g4"><span class="t-h3">{{ .name }}</span><span class="t-mono">{{ .count }} problems</span></span>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+  <div style="height:96px"></div>
+</div>
+{{- $idx := slice }}
+{{- range where site.RegularPages "Layout" "dsa-problem" }}{{ $idx = $idx | append (dict "t" .Title "lc" .Params.lc "c" .Params.chapter "d" .Params.difficulty "u" .RelPermalink) }}{{ end }}
+<script type="application/json" id="dsa-index">{{ $idx | jsonify | safeJS }}</script>
+<script>
+(function () {
+  var box = document.querySelector('[data-dsa-find]'), out = document.querySelector('[data-dsa-results]');
+  var idx = JSON.parse(document.getElementById('dsa-index').textContent || '[]');
+  box.addEventListener('input', function () {
+    var q = box.value.trim().toLowerCase().replace(/^#/, '');
+    out.innerHTML = '';
+    if (!q) { out.hidden = true; return; }
+    idx.filter(function (p) { return p.t.toLowerCase().indexOf(q) >= 0 || String(p.lc) === q; }).slice(0, 8).forEach(function (p) {
+      var li = document.createElement('li'); li.className = 'li';
+      var a = document.createElement('a'); a.className = 'ttl'; a.href = p.u; a.textContent = p.t;
+      var m = document.createElement('span'); m.className = 'meta'; m.textContent = (p.lc ? 'LC ' + p.lc + ' · ' : '') + p.c;
+      li.appendChild(a); li.appendChild(m); out.appendChild(li);
+    });
+    out.hidden = !out.children.length;
+  });
+})();
+</script>
+{{- end }}

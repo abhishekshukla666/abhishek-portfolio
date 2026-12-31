@@ -1,0 +1,243 @@
+{
+ "parts": [
+  {
+   "name": "Arrays, hashing and windows",
+   "hue": "blue",
+   "chapters": [
+    {
+     "num": "01",
+     "name": "Arrays and Strings Basics",
+     "count": 23,
+     "slug": "arrays-and-strings-basics",
+     "built": true
+    },
+    {
+     "num": "02",
+     "name": "Hashing and Frequency Counting",
+     "count": 22,
+     "slug": "hashing-and-frequency-counting",
+     "built": true
+    },
+    {
+     "num": "03",
+     "name": "Sorting",
+     "count": 12,
+     "slug": "sorting",
+     "built": true
+    },
+    {
+     "num": "04",
+     "name": "Two Pointers",
+     "count": 23,
+     "slug": "two-pointers",
+     "built": true
+    },
+    {
+     "num": "05",
+     "name": "Sliding Window",
+     "count": 22,
+     "slug": "sliding-window",
+     "built": true
+    }
+   ]
+  },
+  {
+   "name": "Sums, searching and lists",
+   "hue": "teal",
+   "chapters": [
+    {
+     "num": "06",
+     "name": "Prefix Sum",
+     "count": 14,
+     "slug": "prefix-sum",
+     "built": true
+    },
+    {
+     "num": "07",
+     "name": "Kadane's Algorithm",
+     "count": 9,
+     "slug": "kadanes-algorithm",
+     "built": true
+    },
+    {
+     "num": "08",
+     "name": "Binary Search",
+     "count": 24,
+     "slug": "binary-search",
+     "built": true
+    },
+    {
+     "num": "09",
+     "name": "Cyclic Sort",
+     "count": 5,
+     "slug": "cyclic-sort",
+     "built": true
+    },
+    {
+     "num": "10",
+     "name": "Bit Manipulation",
+     "count": 10,
+     "slug": "bit-manipulation",
+     "built": true
+    },
+    {
+     "num": "11",
+     "name": "Matrix",
+     "count": 8,
+     "slug": "matrix",
+     "built": true
+    },
+    {
+     "num": "12",
+     "name": "Linked List",
+     "count": 26,
+     "slug": "linked-list",
+     "built": true
+    }
+   ]
+  },
+  {
+   "name": "Stacks, queues and recursion",
+   "hue": "purple",
+   "chapters": [
+    {
+     "num": "13",
+     "name": "Stacks",
+     "count": 40,
+     "slug": "stacks",
+     "built": true
+    },
+    {
+     "num": "14",
+     "name": "Queues",
+     "count": 16,
+     "slug": "queues",
+     "built": true
+    },
+    {
+     "num": "15",
+     "name": "Backtracking",
+     "count": 19,
+     "slug": "backtracking",
+     "built": true
+    },
+    {
+     "num": "16",
+     "name": "Divide and Conquer",
+     "count": 6,
+     "slug": "divide-and-conquer",
+     "built": true
+    }
+   ]
+  },
+  {
+   "name": "Trees, heaps and intervals",
+   "hue": "green",
+   "chapters": [
+    {
+     "num": "17",
+     "name": "Binary Tree",
+     "count": 67,
+     "slug": "binary-tree",
+     "built": true
+    },
+    {
+     "num": "19",
+     "name": "Heaps and Priority Queues",
+     "count": 21,
+     "slug": "heaps-and-priority-queues",
+     "built": true
+    },
+    {
+     "num": "20",
+     "name": "Intervals",
+     "count": 15,
+     "slug": "intervals",
+     "built": true
+    }
+   ]
+  },
+  {
+   "name": "Design and graphs",
+   "hue": "amber",
+   "chapters": [
+    {
+     "num": "22",
+     "name": "Data Structure Design",
+     "count": 18,
+     "slug": "data-structure-design",
+     "built": true
+    },
+    {
+     "num": "23",
+     "name": "Graphs I: Traversal",
+     "count": 24,
+     "slug": "graphs-i-traversal",
+     "built": true
+    },
+    {
+     "num": "24",
+     "name": "Graphs II: Paths and Connectivity",
+     "count": 35,
+     "slug": "graphs-ii-paths-and-connectivity",
+     "built": true
+    }
+   ]
+  },
+  {
+   "name": "Dynamic programming, math and strings",
+   "hue": "coral",
+   "chapters": [
+    {
+     "num": "26",
+     "name": "DP Foundations and 1-D DP",
+     "count": 13,
+     "slug": "dp-foundations-and-1-d-dp",
+     "built": true
+    },
+    {
+     "num": "27",
+     "name": "Knapsack",
+     "count": 9,
+     "slug": "knapsack",
+     "built": true
+    },
+    {
+     "num": "29",
+     "name": "Longest Increasing Subsequence",
+     "count": 6,
+     "slug": "longest-increasing-subsequence",
+     "built": true
+    },
+    {
+     "num": "30",
+     "name": "String DP",
+     "count": 10,
+     "slug": "string-dp",
+     "built": true
+    },
+    {
+     "num": "31",
+     "name": "Grid DP",
+     "count": 14,
+     "slug": "grid-dp",
+     "built": true
+    },
+    {
+     "num": "34",
+     "name": "Math and Geometry",
+     "count": 16,
+     "slug": "math-and-geometry",
+     "built": true
+    },
+    {
+     "num": "35",
+     "name": "String Matching",
+     "count": 6,
+     "slug": "string-matching",
+     "built": true
+    }
+   ]
+  }
+ ]
+}
