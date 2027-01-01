@@ -1,6 +1,5 @@
 # The categories on /books/, in display order. A category shows once a book in data/books.yaml uses it.
 # shelf: a slug from data/book_shelves.yaml.
-- { slug: ai-engineering, name: "AI engineering", shelf: professional }
 - { slug: programming, name: "Programming", shelf: professional }
 - { slug: self-improvement, name: "Self-improvement", shelf: personal }
 - { slug: mindset, name: "Mindset and wellbeing", shelf: personal }

@@ -1,3 +1,3 @@
 # The shelves on /books/, in display order. Each category in data/book_categories.yaml belongs to one.
-- { slug: professional, name: "Professional", text: "Technical books for building software and AI, numbered in the order to read them." }
+- { slug: professional, name: "Professional", text: "Technical books for building software." }
 - { slug: personal, name: "Personal growth", text: "Habits, focus, people and peace of mind. Start anywhere." }

@@ -11,7 +11,7 @@ summary: "Learn a small set of Python basics by typing real code, then prove it 
 | --- | --- |
 | **Genre** | Programming textbook, beginner level |
 | **Core theme** | Learn the basics quickly, then learn properly by building projects |
-| **Who should read it** | Complete beginners, developers coming from another language, and anyone who wants to use the AI engineering books on this shelf |
+| **Who should read it** | Complete beginners, and developers coming from another language |
 | **Edition covered** | Third edition, 2023, written for Python 3.11 |
 
 **Why this book.** It was the first choice in both of the [2026](https://www.pythonpool.com/python-book/) [beginner lists](https://www.serveracademy.com/blog/best-python-books-for-beginners) checked for this digest. It is also one of the few beginner books that ends with three real projects.
@@ -246,7 +246,6 @@ If you can explain each line, you have understood most of chapters 2 to 10.
 | --- | --- |
 | **Automation at work** | *Automate the Boring Stuff with Python* by Al Sweigart |
 | **Deeper Python** | *Fluent Python* by Luciano Ramalho, after about a year of regular use |
-| **AI engineering** | Chapters 15 to 17, then [Hands-On Large Language Models](/books/hands-on-large-language-models/) |
 
 ## Use it at work
 
