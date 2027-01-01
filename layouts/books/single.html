@@ -12,7 +12,7 @@
   {{- $name := strings.TrimSpace (index $p 0) }}
   {{- $secs = $secs | append (dict "name" $name "id" (anchorize $name) "body" (delimit (after 1 $p) "\n")) }}
 {{- end }}
-{{- $folds := slice "key-takeaways" "chapter-by-chapter" "use-it-in-your-life" "use-it-at-work" "critical-view" }}
+{{- $folds := slice "key-takeaways" "chapter-by-chapter" "use-it-in-your-life" "critical-view" }}
 {{- $quick := 1 }}{{ range where $secs "id" "cheat-sheet" }}{{ $quick = partial "books/minutes.html" .body }}{{ end }}
 <article class="bk-page" style="{{ printf "--bk:%s;--bk-ink:%s" $b.bg $b.fg | safeCSS }}" data-book>
   <header class="bk-hero">
@@ -65,7 +65,7 @@
         {{- if eq $id "cheat-sheet" }}
           <div><h3>{{ $h }}</h3>{{ $text | $page.RenderString $block }}</div>
         {{- else if in $folds $id }}
-        <details class="bk-fold"{{ if and (eq $i 0) (ne $id "chapter-by-chapter") (ne $id "use-it-in-your-life") (ne $id "use-it-at-work") }} open{{ end }}>
+        <details class="bk-fold"{{ if and (eq $i 0) (ne $id "chapter-by-chapter") (ne $id "use-it-in-your-life") }} open{{ end }}>
           <summary><h3>{{ $h }}</h3></summary>
           <div>
           {{- if eq $id "key-takeaways" }}
@@ -87,11 +87,6 @@
         {{- if eq $id "cheat-sheet" }}</div>{{ end }}
       </section>
       {{- end }}
-      {{- /* Books with a step: the next one in the reading order. */ -}}
-      {{- with $b.step }}{{ with where hugo.Data.books "step" (add . 1) }}{{ $n := index . 0 }}
-      {{- with $page.Site.GetPage (printf "/books/%s" $n.slug) }}
-      <a class="bk-next" href="{{ .RelPermalink }}"><span>Next in the professional shelf, step {{ $n.step }}</span><b>{{ $n.title }}</b><span>{{ $n.author }}</span></a>
-      {{- end }}{{ end }}{{ end }}
     </div>
   </div>
 </article>
