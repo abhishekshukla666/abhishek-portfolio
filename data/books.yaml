@@ -14,3 +14,4 @@
 - { slug: the-gifts-of-imperfection, title: "The Gifts of Imperfection", author: "Brené Brown", year: 2010, category: mindset, topic: Self-worth, bg: "#C9DDF2", fg: "#1D3A66" }
 - { slug: the-life-changing-magic-of-tidying-up, title: "The Life-Changing Magic of Tidying Up", author: "Marie Kondo", year: 2010, category: home-life, topic: Tidying, bg: "#F2D9DC", fg: "#6B2337" }
 - { slug: mindset, title: "Mindset", author: "Carol S. Dweck", year: 2006, category: mindset, topic: Growth, bg: "#3B2F7F", fg: "#B9F27C" }
+- { slug: the-art-of-thinking-clearly, title: "The Art of Thinking Clearly", author: "Rolf Dobelli", year: 2011, category: self-improvement, topic: Thinking, bg: "#E9E1CF", fg: "#A3241B" }
