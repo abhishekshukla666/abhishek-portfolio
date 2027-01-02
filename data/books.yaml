@@ -16,3 +16,4 @@
 - { slug: mindset, title: "Mindset", author: "Carol S. Dweck", year: 2006, category: mindset, topic: Growth, bg: "#3B2F7F", fg: "#B9F27C" }
 - { slug: the-art-of-thinking-clearly, title: "The Art of Thinking Clearly", author: "Rolf Dobelli", year: 2011, category: self-improvement, topic: Thinking, bg: "#E9E1CF", fg: "#A3241B" }
 - { slug: surrounded-by-idiots, title: "Surrounded by Idiots", author: "Thomas Erikson", year: 2014, category: relationships, topic: "People skills", bg: "#1F46C7", fg: "#FFD84D" }
+- { slug: psycho-cybernetics, title: "Psycho-Cybernetics", author: "Maxwell Maltz", year: 1960, category: self-improvement, topic: Confidence, bg: "#F26B5E", fg: "#1C1440" }
